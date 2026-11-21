@@ -45,7 +45,7 @@ def candidate_context(analysis, action):
         option_premium=premium,
         stop_points=stop_pts,
         one_lot_net_risk_rs=one_lot_net_risk_rs,
-        max_allowed_risk_per_lot_rs=getattr(engine, 'MAX_LOSS_PER_TRADE_RS', 650.0),
+        max_allowed_risk_per_lot_rs=engine.MAX_LOSS_PER_TRADE_RS,
         target_points=engine.NIFTY_TARGET_POINTS if index == 'NIFTY' else 45.0,
         target_note='Review objective; existing daily-profit, trailing and time exits can close earlier',
     )
@@ -159,15 +159,23 @@ def select_with_gemini(brain, analysis, losses, bar_time, evaluator, base_select
         if not math.isfinite(received) or not 0 <= now.timestamp() - received <= MAX_REVIEW_AGE:
             return reject('Gemini candidate market snapshot is stale')
         context = candidate_context(analysis, action)
+        idx_name = analysis.get('index') or context.get('index')
+        premium = float(context['option_premium'])
+        one_lot_risk = float(context['one_lot_net_risk_rs'])
+        risk_cap = float(context['max_allowed_risk_per_lot_rs'])
+        if idx_name not in ('NIFTY', 'SENSEX') or not all(
+            math.isfinite(value) and value > 0 for value in (premium, one_lot_risk, risk_cap)
+        ):
+            return reject('Gemini candidate lacks valid current market inputs')
     except (KeyError, ValueError, TypeError, OverflowError):
         return reject('Gemini candidate lacks valid current market inputs')
 
-    # Pre-Gemini Capital Shield: Reject bloated premiums where gap risk exceeds Rs. 650/lot
-    max_prem = MAX_NIFTY_ENTRY_PREMIUM if analysis['index'] == 'NIFTY' else MAX_SENSEX_ENTRY_PREMIUM
-    if context['option_premium'] > max_prem:
-        return reject(f"Option premium Rs.{context['option_premium']:.2f} exceeds Rs.{max_prem:.0f} risk cap")
-    if context['one_lot_net_risk_rs'] > context['max_allowed_risk_per_lot_rs']:
-        return reject(f"1-lot risk Rs.{context['one_lot_net_risk_rs']:.0f} exceeds Rs.{context['max_allowed_risk_per_lot_rs']:.0f} cap")
+    # Pre-Gemini Capital Shield: Reject bloated premiums where gap risk exceeds the shared per-lot cap
+    max_prem = MAX_NIFTY_ENTRY_PREMIUM if idx_name == 'NIFTY' else MAX_SENSEX_ENTRY_PREMIUM
+    if premium > max_prem:
+        return reject(f"Option premium Rs.{premium:.2f} exceeds Rs.{max_prem:.0f} risk cap")
+    if one_lot_risk > risk_cap:
+        return reject(f"1-lot risk Rs.{one_lot_risk:.0f} exceeds Rs.{risk_cap:.0f} cap")
 
     review = evaluator.analyze_setup(context)
     analysis['gemini_review'] = review
@@ -180,8 +188,7 @@ def select_with_gemini(brain, analysis, losses, bar_time, evaluator, base_select
         return reject(review.get('reasoning', 'Gemini did not approve entry'))
     analysis.setdefault('market_structure', {})['gemini_review'] = review
     brain.logger.info('Gemini approved %s %s strike %s | rating %s/10 | 1-lot risk Rs.%.0f',
-                      analysis['index'], action, review['strike'], review['confidence_score'],
-                      context['one_lot_net_risk_rs'])
+                      idx_name, action, review['strike'], review['confidence_score'], one_lot_risk)
     return action, signature
 
 

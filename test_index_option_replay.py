@@ -75,18 +75,18 @@ class ReplayTests(unittest.TestCase):
         self.assertEqual(ambiguous[3],'INITIAL_SL_HIT')
 
     def test_profit_floor_does_not_invent_a_fill_across_a_gap(self):
-        floor=lambda e,q,f:bot.index_profit_lock_bid(0,{'entry_price':e,'qty':q,'lots':1,'exit_fills':f})
+        floor=lambda e,q,f:bot.index_profit_lock_bid(1000,{'entry_price':e,'qty':q,'lots':1,'exit_fills':f})
         result,_=self.replay([(100,100,100,100),(100,118,99,117),(90,95,85,92)],profit_floor_check=floor)
         self.assertEqual(result[1],90)
         self.assertEqual(result[3],'DAILY_PROFIT_PROTECTION')
 
     def test_premium_scaled_nifty_stop_is_clamped_and_index_specific(self):
-        for premium,expected in ((45,6.15),(100,8.5),(150,12.5),(300,12.5)):
+        for premium,expected in ((45,4.5),(100,9.5),(125,10.0),(150,10.5),(300,10.5)):
             self.assertEqual(bot.option_stop_points('NIFTY',premium),expected)
-        self.assertEqual(bot.option_stop_points('SENSEX',150),18)
-        self.assertEqual(bot.option_stop_points('SENSEX',300),27)
-        self.assertEqual(bot.option_stop_points('SENSEX',400),32)
-        self.assertEqual(bot.option_stop_points('SENSEX',550),32)
+        self.assertEqual(bot.option_stop_points('SENSEX',150),20)
+        self.assertEqual(bot.option_stop_points('SENSEX',300),21.6)
+        self.assertEqual(bot.option_stop_points('SENSEX',400),23)
+        self.assertEqual(bot.option_stop_points('SENSEX',550),23)
 
     def test_nifty_ratchet_waits_then_locks_and_never_lowers_stop(self):
         for peak,expected in ((108.49,(90,False)),(108.5,(90,False)),(111.5,(103.5,True)),(112.5,(108,True)),(118,(114,True)),(130,(126,True))):

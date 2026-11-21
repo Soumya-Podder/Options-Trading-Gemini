@@ -509,7 +509,7 @@ class MCXRegimeAdaptiveBrain:
             lots = 1
         # 2. Scale to 2-3 lots when funded by intraday House Money (day_net_pnl >= +Rs. 450)
         #    OR on an A+ US COMEX macro trend (Conv >= 5, ADX >= 25, CHOP <= 47, last trade >= +1.5R)
-        if day_net_pnl >= 600.0 and conviction >= 5 and is_macro_window and last_r >= 1.0:
+        elif day_net_pnl >= 600.0 and conviction >= 5 and is_macro_window and last_r >= 1.0:
             lots = min(2, allowed_max)
         elif (
             is_macro_window
@@ -1997,7 +1997,6 @@ def replay_mcx_history(
             fut_fav = (merged["high"][j] - fut_entry) if is_ce else (fut_entry - merged["low"][j])
             fut_adv = (merged["low"][j] - fut_entry) if is_ce else (fut_entry - merged["high"][j])
             fut_close_move = sign * (merged["close"][j] - fut_entry)
-            bar_is_favorable = (merged["close"][j] >= merged["open"][j]) if is_ce else (merged["close"][j] <= merged["open"][j])
 
             dte_now = mcx_option_dte_days(sym, j_dt, u_info.get("opt_expiry"))
             gamma_scale = math.sqrt(5.0 / max(dte_now, 2.0))
@@ -2013,7 +2012,7 @@ def replay_mcx_history(
             open_move = sign * (merged["open"][j] - fut_entry)
             opt_open = round(max(tick, entry_price + delta_mid * open_move - theta_burn), 2)
 
-            if opt_open <= current_sl or (not bar_is_favorable and opt_low <= current_sl):
+            if opt_open <= current_sl or opt_low <= current_sl:
                 exit_idx = j
                 stop_fill = min(current_sl, opt_open) if opt_open <= current_sl else current_sl
                 exit_price = round(max(tick, math.floor((stop_fill * 0.999) / tick) * tick), 2)

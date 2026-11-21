@@ -423,7 +423,7 @@ CACHE_VERSION = 2
 def boundary(value, default):
     if value is None:
         return default
-    dt = datetime.fromisoformat(value)
+    dt = value if isinstance(value, datetime) else datetime.fromisoformat(value)
     return dt.replace(tzinfo=IST) if dt.tzinfo is None else dt.astimezone(IST)
 
 
@@ -1038,7 +1038,7 @@ def verify_live_scanx_and_resolve_stock_option(client, stock_info, spot_ltp, day
     opposing = 'SUPPLY' if sig['opt_type'] == 'CE' else 'DEMAND'
     sign = 1 if sig['opt_type'] == 'CE' else -1
     for timeframe, zones in liquidity.get('zones', {}).items():
-        if timeframe == '5m':
+        if timeframe in ('5m', '15m'):
             continue
         for zone in zones:
             if zone['role'] != opposing:
@@ -1223,10 +1223,10 @@ def qualify_quote(sig, quote, cfg, wallet, now_epoch=None, reasons=None):
         if natural_risk > cfg.rupee_max_risk:
             return reject(f"NATURAL_STOP_EXCEEDS_RISK_BUDGET(1lot=Rs.{natural_risk:.2f},cap=Rs.{cfg.rupee_max_risk:.2f})")
         decay = max(0, -theta) * 30 / 375
-        move = 1.5 * atr
+        move = 2.8 * atr
         wall_pct = (sig.get("mtf_liquidity") or {}).get("nearest_opposing_zone_pct")
         if wall_pct is not None:
-            move = min(move, float(sig["spot_ltp"]) * float(wall_pct) / 100)
+            move = min(move, float(sig["spot_ltp"]) * float(wall_pct) * 0.85 / 100)
         premium_move = abs(delta) * move + .5 * gamma * move**2 - decay
         ceiling = ask + premium_move
         if not math.isfinite(ceiling) or premium_move <= 0:
@@ -1689,9 +1689,10 @@ def paper_exit(pos, quote, now, cfg, urgent_only=False, combined_net=None):
         reason='LEARNED_PROFIT_PROTECTION'
     elif opposing_flow and net > 0 and (base_target_reached or pos.get('base_target_locked')):
         reason='ORDER_FLOW_PROFIT_EXIT'
-    elif not managing_runner and net >= 350.0 and pos.get('peak_net_pnl', 0) >= 480.0 and (
-        opposing_flow or (option_order_book_pressure(quote)["book_pressure_ratio"] < 0.56 and bid <= pos["peak_bid"] - 0.35 * pos["opt_1r"])
-    ):
+    elif (not managing_runner
+          and net >= max(850.0, 0.65 * float(pos.get('expected_net_risk') or 1200.0))
+          and pos.get('peak_net_pnl', 0) >= max(1100.0, 0.85 * float(pos.get('expected_net_risk') or 1200.0))
+          and (opposing_flow or (option_order_book_pressure(quote)["book_pressure_ratio"] < 0.56 and bid <= pos["peak_bid"] - 0.35 * pos["opt_1r"]))):
         reason='ORDER_FLOW_PROFIT_EXIT'
     elif base_target_reached:
         reason='RUPEE_TARGET'
@@ -1708,7 +1709,7 @@ def paper_exit(pos, quote, now, cfg, urgent_only=False, combined_net=None):
         reason=underwater_reason
     elif (pos.get('breakout_failure') or {}).get('failed') and 0<=stamp-pos['breakout_failure'].get('assessed_epoch',0)<=90:
         reason='UNDERLYING_BREAKOUT_FAILED'
-    elif (not managing_runner and elapsed >= 300 and -650.0 <= net <= -280.0
+    elif (not pos.get("natural_stop_price") and not managing_runner and elapsed >= 300 and -650.0 <= net <= -280.0
           and pos.get('peak_net_pnl', 0) < 180.0
           and (opposing_flow or option_order_book_pressure(quote)['book_pressure_ratio'] < 0.52)
           and bid <= pos['entry_price'] - 0.45 * pos['opt_1r']):
@@ -1726,7 +1727,7 @@ def paper_exit(pos, quote, now, cfg, urgent_only=False, combined_net=None):
     elif elapsed >= (max(cfg.max_hold_bars_5m*5,cfg.runner_max_hold_minutes)*60
                      if cfg.staged_profit and pos.get('partial_booked') else cfg.max_hold_bars_5m*300):
         reason = "TIME_EXIT"
-    if reason is None:
+    if reason is None and not managing_runner and not pos.get("natural_stop_price"):
         scalp_exit, scalp_reason = evaluate_expert_scalp_exit(
             entry_price=pos['entry_price'], current_bid=executable,
             peak_bid=pos['peak_executable_vwap'], lot_size=pos['qty'], elapsed_sec=elapsed,
@@ -1764,11 +1765,22 @@ def executed_stock_outcomes(ledger, gate):
 
 
 def stock_daily_risk_reason(outcomes, positions, cfg, today, additional_risk=0):
-    trades=sorted((t for t in outcomes if str(t.get("timestamp","")).startswith(today)),
+    trades=sorted((t for t in outcomes if str(t.get("exit_timestamp") or t.get("timestamp","")).startswith(today)),
                   key=lambda t:t.get("exit_timestamp",t.get("timestamp","")))
     net=sum(float(t["net_pnl"]) for t in trades)
     if net <= -COMBINED_PAPER_LOSS_LIMIT_RS or net <= -cfg.daily_loss_limit:
         return "Daily realised loss limit reached"
+    consec = 0
+    for t in reversed(trades):
+        if float(t["net_pnl"]) <= 0:
+            consec += 1
+        else:
+            break
+    if consec >= cfg.max_consec_losses:
+        return f"Consecutive net loss limit ({cfg.max_consec_losses}) reached"
+    open_risk = sum(max(0.0, float(p.get("expected_net_risk", 0.0))) for p in positions)
+    if net - open_risk - max(0.0, float(additional_risk)) < -cfg.daily_loss_limit - 1e-9:
+        return "Daily loss budget including open risk exceeded"
     return None
 
 
@@ -1858,8 +1870,8 @@ def run_dynamic_stock_options_session(live_mode, scan_once, cfg, logger):
                             pos["breakout_check_epoch"] = checked
                             candles = client.fetch_intraday_candles(
                                 pos["eq_security_id"], interval="5",
-                                from_date=datetime.fromtimestamp(checked - 5 * 86400, IST),
-                                to_date=datetime.fromtimestamp(checked, IST), use_cache=False)
+                                from_date=datetime.fromtimestamp(checked - 5 * 86400, IST).isoformat(),
+                                to_date=datetime.fromtimestamp(checked, IST).isoformat(), use_cache=False)
                             failed = closed_stock_structure_break(pos, candles, checked, closed_start)
                             if failed is not None:
                                 pos["structure_checked_candle"] = closed_start
@@ -1885,8 +1897,8 @@ def run_dynamic_stock_options_session(live_mode, scan_once, cfg, logger):
                             pos["exit_flow_checked_candle"] = closed_start
                             bar = client.fetch_intraday_candles(
                                 pos["eq_security_id"], interval="5",
-                                from_date=datetime.fromtimestamp(closed_start, IST),
-                                to_date=datetime.fromtimestamp(closed_start + 300, IST),
+                                from_date=datetime.fromtimestamp(closed_start, IST).isoformat(),
+                                to_date=datetime.fromtimestamp(closed_start + 300, IST).isoformat(),
                             )
                             if bar and closed_start in bar["timestamp"]:
                                 index = bar["timestamp"].index(closed_start)
@@ -1989,6 +2001,8 @@ def run_dynamic_stock_options_session(live_mode, scan_once, cfg, logger):
                 if combined_reached or combined_net is None:
                     scan_only_reason = ("Combined Nifty/stock PAPER loss limit reached" if combined_reached
                                         else "Combined PAPER profit state unavailable")
+                else:
+                    scan_only_reason = stock_daily_risk_reason(outcomes, positions, cfg, today)
             if consumed >= cfg.max_daily_trades:
                 scan_only_reason = "Daily stock entry cap reached"
             elif len(positions) >= cfg.max_concurrent:
@@ -2143,6 +2157,11 @@ def run_dynamic_stock_options_session(live_mode, scan_once, cfg, logger):
                     "entry_epoch": now.timestamp(), "entry_id": f"STOCK_{today}_{slot}"}
                 update_position_quote(pos,entry_quote,now.timestamp())
                 pos['persisted_quote_epoch']=pos.get('quote_received_epoch',0)
+                risk_block = stock_daily_risk_reason(
+                    executed_stock_outcomes(ledger, gate), positions, cfg, today, best["expected_net_risk"])
+                if risk_block:
+                    logger.info("[OPTSTK REJECT] %s | %s", symbol, risk_block)
+                    continue
                 if not combined_paper_entry_allowed(today, Path(__file__).resolve().parent):
                     logger.info("[OPTSTK REJECT] %s | Combined PAPER loss limit reached or state unavailable", symbol)
                     break

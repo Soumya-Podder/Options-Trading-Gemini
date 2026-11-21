@@ -1,0 +1,31 @@
+test_bsm_invalid_prices_and_expiry_fail (test_entry_quality.EntryQualityTests.test_bsm_invalid_prices_and_expiry_fail) ... ok
+test_bsm_recovers_known_atm_volatility (test_entry_quality.EntryQualityTests.test_bsm_recovers_known_atm_volatility) ... ok
+test_bullish_bearish_breakout_and_trap (test_entry_quality.EntryQualityTests.test_bullish_bearish_breakout_and_trap) ... ok
+test_completed_trade_updates_quality_factors (test_entry_quality.EntryQualityTests.test_completed_trade_updates_quality_factors) ... ok
+test_daily_theta_uses_holding_horizon (test_entry_quality.EntryQualityTests.test_daily_theta_uses_holding_horizon) ... ok
+test_executable_quote_rejects_missing_stale_future_and_crossed (test_entry_quality.EntryQualityTests.test_executable_quote_rejects_missing_stale_future_and_crossed) ... ok
+test_four_hour_reference_requires_48_contiguous_bars (test_entry_quality.EntryQualityTests.test_four_hour_reference_requires_48_contiguous_bars) ... ok
+test_gap_below_profit_stop_is_recorded_as_loss (test_entry_quality.EntryQualityTests.test_gap_below_profit_stop_is_recorded_as_loss) ... ok
+test_index_reservation_blocks_shared_underlying (test_entry_quality.EntryQualityTests.test_index_reservation_blocks_shared_underlying) ... ok
+test_iv_crush_matches_selected_strike (test_entry_quality.EntryQualityTests.test_iv_crush_matches_selected_strike) ... ok
+test_low_delta_and_theta_trap_veto (test_entry_quality.EntryQualityTests.test_low_delta_and_theta_trap_veto) ... ok
+test_mcx_quote_and_chop_fail_closed (test_entry_quality.EntryQualityTests.test_mcx_quote_and_chop_fail_closed) ... ok
+test_missing_and_wrong_sign_greeks_fail (test_entry_quality.EntryQualityTests.test_missing_and_wrong_sign_greeks_fail) ... ok
+test_missing_structure_cannot_silently_pass (test_entry_quality.EntryQualityTests.test_missing_structure_cannot_silently_pass) ... ok
+test_nifty_daily_budget_rejects_second_trade_stop (test_entry_quality.EntryQualityTests.test_nifty_daily_budget_rejects_second_trade_stop) ... ok
+test_no_fvg_or_missing_volume_cannot_pass (test_entry_quality.EntryQualityTests.test_no_fvg_or_missing_volume_cannot_pass) ... ok
+test_opening_channel_uses_complete_historical_structure_only (test_entry_quality.EntryQualityTests.test_opening_channel_uses_complete_historical_structure_only) ... ok
+test_opposing_wall_blocks_both_sources (test_entry_quality.EntryQualityTests.test_opposing_wall_blocks_both_sources) ... ok
+test_stock_execution_gate_checks_model_at_actual_ask (test_entry_quality.EntryQualityTests.test_stock_execution_gate_checks_model_at_actual_ask) ... ok
+test_stock_structure_stop_only_evaluates_closed_candle (test_entry_quality.EntryQualityTests.test_stock_structure_stop_only_evaluates_closed_candle) ... ok
+test_stock_theta_uses_hold_window_and_atr (test_entry_quality.EntryQualityTests.test_stock_theta_uses_hold_window_and_atr) ... ok
+test_wider_nifty_stop_fits_shared_review_and_daily_caps (test_entry_quality.EntryQualityTests.test_wider_nifty_stop_fits_shared_review_and_daily_caps) ... ok
+test_consecutive_loss_breaker_uses_exit_order_for_concurrent_trades (test_stock_option_integration.IntegrationTests.test_consecutive_loss_breaker_uses_exit_order_for_concurrent_trades) ... ok
+test_daily_risk_counts_excluded_executions_and_open_risk (test_stock_option_integration.IntegrationTests.test_daily_risk_counts_excluded_executions_and_open_risk) ... ok
+test_cutoff_crossed_during_review_blocks_entry (test_learning_feedback.GeminiReviewTests.test_cutoff_crossed_during_review_blocks_entry) ... ok
+test_profit_floor_does_not_invent_a_fill_across_a_gap (test_index_option_replay.ReplayTests.test_profit_floor_does_not_invent_a_fill_across_a_gap) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.811s
+
+OK

@@ -340,7 +340,7 @@ def premium_plan(
         if isinstance(qty, bool):
             return None
         units = qty * lots
-        ceiling_pct = min(25.0, max(target_pct, 18.0)) if extend_rupee_target and rupee_target else target_pct
+        ceiling_pct = (min(60.0, max(target_pct, 45.0)) if stop_price is not None else min(25.0, max(target_pct, 18.0))) if extend_rupee_target and rupee_target else target_pct
         plan = _percentage_plan(
             entry, units, charge_fn, ceiling_pct, stop_pct, min_net_rr, slippage_pct, cash_loss_limit, stop_price
         )

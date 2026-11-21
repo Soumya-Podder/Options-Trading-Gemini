@@ -1390,15 +1390,17 @@ class BreakoutContinuationTests(unittest.TestCase):
             self.data[field][-1]=value
         self.assertIsNone(self.signal())
 
-    def test_scanner_requires_full_session_volume_and_uses_quote_previous_close(self):
+    def test_scanner_requires_pace_adjusted_volume_and_uses_quote_previous_close(self):
         from stock_option_signals import scanx_stock_membership
         quote={'last_price':103,'ohlc':{'close':100},'volume':10000,'received_epoch':self.now}
         result=scanx_stock_membership(self.data,quote,self.now)
         self.assertTrue(result['allowed'])
         self.assertEqual(result['previous_session_volume'],7500)
         self.assertEqual(result['opt_type'],'CE')
-        self.assertFalse(scanx_stock_membership(self.data,{**quote,'volume':7000},self.now)['allowed'])
-        self.assertFalse(scanx_stock_membership(self.data,{**quote,'volume':7500},self.now)['allowed'])
+        threshold = result["required_pace_volume"]
+        self.assertLess(threshold, 7500)
+        self.assertFalse(scanx_stock_membership(self.data, {**quote, "volume": threshold - 1}, self.now)["allowed"])
+        self.assertTrue(scanx_stock_membership(self.data, {**quote, "volume": threshold + 1}, self.now)["allowed"])
         self.assertFalse(scanx_stock_membership(self.data,{**quote,'volume':1000},self.now)['allowed'])
         self.assertFalse(scanx_stock_membership(self.data,{**quote,'ohlc':{'close':102}},self.now)['allowed'])
 
@@ -1676,7 +1678,7 @@ class RequestedEarlyEntryRunnerPatchTests(unittest.TestCase):
 
 
 class ScannerVolumeBoundaryTests(unittest.TestCase):
-    def test_bearish_volume_surge_cannot_bypass_full_session_volume(self):
+    def test_bearish_volume_surge_cannot_bypass_pace_adjusted_volume(self):
         from stock_option_signals import scanx_stock_membership
         fixture = BreakoutContinuationTests()
         fixture.setUp()
@@ -1689,8 +1691,9 @@ class ScannerVolumeBoundaryTests(unittest.TestCase):
         now = fixture.now
         quote = {"last_price": 97, "ohlc": {"close": 100}, "volume": 1000, "received_epoch": now}
         self.assertFalse(scanx_stock_membership(data, quote, now)["allowed"])
-        self.assertFalse(scanx_stock_membership(data, {**quote, "volume": 7500}, now)["allowed"])
-        accepted = scanx_stock_membership(data, {**quote, "volume": 7501}, now)
+        threshold = scanx_stock_membership(data, quote, now)["required_pace_volume"]
+        self.assertFalse(scanx_stock_membership(data, {**quote, "volume": threshold - 1}, now)["allowed"])
+        accepted = scanx_stock_membership(data, {**quote, "volume": threshold + 1}, now)
         self.assertTrue(accepted["allowed"])
         self.assertEqual(accepted["opt_type"], "PE")
 

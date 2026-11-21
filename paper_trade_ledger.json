@@ -1,14 +1,14 @@
 {
   "mode": "PAPER",
   "initial_capital": 40000.0,
-  "virtual_balance_gross": 32073.25,
-  "virtual_balance_net": 30734.25,
-  "profit_without_charges": -7926.75,
-  "net_profit_after_charges": -9265.75,
-  "total_trades": 20,
-  "avg_winning_value_rs": 568.75,
-  "avg_losing_value_rs": 637.61,
-  "win_to_loss_ratio": 0.89,
+  "virtual_balance_gross": 32206.5,
+  "virtual_balance_net": 30738.5,
+  "profit_without_charges": -7793.5,
+  "net_profit_after_charges": -9261.5,
+  "total_trades": 22,
+  "avg_winning_value_rs": 570.05,
+  "avg_losing_value_rs": 626.1,
+  "win_to_loss_ratio": 0.91,
   "trades": [
     {
       "timestamp": "2026-11-11 12:13:36",
@@ -3929,6 +3929,1338 @@
       "exit_diagnostics": {
         "peak_net_pnl": -353.75000000000017
       }
+    },
+    {
+      "timestamp": "2026-11-20 12:30:01",
+      "exit_timestamp": "2026-11-20 12:30:57",
+      "index": "NIFTY",
+      "contract": "25750_CE",
+      "lots": 1,
+      "qty": 65,
+      "spot_at_entry": 25700.35,
+      "oi_diff_lakhs": -48.45,
+      "entry_price": 105.85,
+      "exit_price": 99.05,
+      "gross_pnl": -442.0,
+      "net_pnl": -506.5,
+      "initial_risk_points": 6.56,
+      "r_multiple": -1.04,
+      "learning_r_multiple": -1.187852,
+      "learning_risk_rs": 426.4,
+      "learning_reward_basis": "NET_AFTER_MODELED_CHARGES",
+      "state_vec": [
+        0.969,
+        0.3146,
+        2.0,
+        0.6,
+        -0.8,
+        -1.5,
+        0.348,
+        2.0,
+        1.0,
+        0.6251
+      ],
+      "exit_reason": "INITIAL_SL_HIT",
+      "rule_used": "LEVEL_V2 BREAKOUT_HOLD & strike_oi=ce,pe -> BUY_CE",
+      "data_health": "LIVE_CLEAN",
+      "market_structure": {
+        "allowed": true,
+        "ready": true,
+        "reason": "Confirmed level event with sufficient room",
+        "source": "INDEX_5M_OHLC",
+        "day_range_points": 357.7999999999993,
+        "min_body_fraction": 0.4,
+        "min_close_fraction": 0.6,
+        "confirm_window_sec": 600,
+        "confirmation_age_seconds": 1.658198595046997,
+        "mtf_sr": {
+          "htf_4h_levels": [
+            25077.55,
+            25104.8,
+            25141.8,
+            25142.95,
+            25190.25,
+            25246.35,
+            25267.3,
+            25337.6,
+            25384.8,
+            25387.0,
+            25390.8,
+            25501.35
+          ],
+          "mtf_15m_levels": [
+            25104.8,
+            25242.5,
+            25255.6,
+            25310.15,
+            25344.55,
+            25345.2,
+            25373.65,
+            25379.1,
+            25387.0,
+            25444.55,
+            25476.8,
+            25491.65,
+            25514.3,
+            25517.85,
+            25543.65,
+            25572.35
+          ],
+          "ltf_5m_levels": [
+            25438.45,
+            25476.8,
+            25497.25,
+            25506.35,
+            25517.85,
+            25525.95,
+            25541.75,
+            25543.65,
+            25552.8,
+            25557.65,
+            25572.35,
+            25644.1
+          ],
+          "multi_bounce_zones": [
+            {
+              "level": 25141.8,
+              "touches": 4,
+              "support_bounces": 4,
+              "resistance_rejections": 0,
+              "role": "STRONG_SUPPORT"
+            },
+            {
+              "level": 25190.25,
+              "touches": 7,
+              "support_bounces": 3,
+              "resistance_rejections": 4,
+              "role": "STRONG_RESISTANCE"
+            },
+            {
+              "level": 25215.4,
+              "touches": 10,
+              "support_bounces": 8,
+              "resistance_rejections": 2,
+              "role": "STRONG_SUPPORT"
+            },
+            {
+              "level": 25242.5,
+              "touches": 9,
+              "support_bounces": 4,
+              "resistance_rejections": 5,
+              "role": "STRONG_RESISTANCE"
+            },
+            {
+              "level": 25255.6,
+              "touches": 5,
+              "support_bounces": 1,
+              "resistance_rejections": 4,
+              "role": "STRONG_RESISTANCE"
+            },
+            {
+              "level": 25270.15,
+              "touches": 4,
+              "support_bounces": 1,
+              "resistance_rejections": 3,
+              "role": "STRONG_RESISTANCE"
+            },
+            {
+              "level": 25289.05,
+              "touches": 7,
+              "support_bounces": 3,
+              "resistance_rejections": 4,
+              "role": "STRONG_RESISTANCE"
+            },
+            {
+              "level": 25310.15,
+              "touches": 3,
+              "support_bounces": 1,
+              "resistance_rejections": 2,
+              "role": "STRONG_RESISTANCE"
+            },
+            {
+              "level": 25337.6,
+              "touches": 7,
+              "support_bounces": 4,
+              "resistance_rejections": 3,
+              "role": "STRONG_SUPPORT"
+            },
+            {
+              "level": 25373.65,
+              "touches": 8,
+              "support_bounces": 1,
+              "resistance_rejections": 7,
+              "role": "STRONG_RESISTANCE"
+            },
+            {
+              "level": 25387.0,
+              "touches": 7,
+              "support_bounces": 4,
+              "resistance_rejections": 3,
+              "role": "STRONG_SUPPORT"
+            },
+            {
+              "level": 25416.4,
+              "touches": 3,
+              "support_bounces": 3,
+              "resistance_rejections": 0,
+              "role": "STRONG_SUPPORT"
+            },
+            {
+              "level": 25438.45,
+              "touches": 3,
+              "support_bounces": 3,
+              "resistance_rejections": 0,
+              "role": "STRONG_SUPPORT"
+            },
+            {
+              "level": 25476.8,
+              "touches": 9,
+              "support_bounces": 2,
+              "resistance_rejections": 7,
+              "role": "STRONG_RESISTANCE"
+            },
+            {
+              "level": 25491.65,
+              "touches": 5,
+              "support_bounces": 3,
+              "resistance_rejections": 2,
+              "role": "STRONG_SUPPORT"
+            },
+            {
+              "level": 25506.35,
+              "touches": 5,
+              "support_bounces": 5,
+              "resistance_rejections": 0,
+              "role": "STRONG_SUPPORT"
+            },
+            {
+              "level": 25525.95,
+              "touches": 8,
+              "support_bounces": 4,
+              "resistance_rejections": 4,
+              "role": "STRONG_SUPPORT"
+            },
+            {
+              "level": 25541.75,
+              "touches": 9,
+              "support_bounces": 4,
+              "resistance_rejections": 5,
+              "role": "STRONG_RESISTANCE"
+            },
+            {
+              "level": 25557.65,
+              "touches": 7,
+              "support_bounces": 3,
+              "resistance_rejections": 4,
+              "role": "STRONG_RESISTANCE"
+            },
+            {
+              "level": 25572.35,
+              "touches": 4,
+              "support_bounces": 0,
+              "resistance_rejections": 4,
+              "role": "STRONG_RESISTANCE"
+            }
+          ],
+          "multi_bounce_levels": [
+            25141.8,
+            25190.25,
+            25215.4,
+            25242.5,
+            25255.6,
+            25270.15,
+            25289.05,
+            25310.15,
+            25337.6,
+            25373.65,
+            25387.0,
+            25416.4,
+            25438.45,
+            25476.8,
+            25491.65,
+            25506.35,
+            25525.95,
+            25541.75,
+            25557.65,
+            25572.35
+          ]
+        },
+        "levels": {
+          "previous_day_high": 25514.3,
+          "previous_day_low": 25104.8,
+          "day_high": 25703.0,
+          "day_low": 25345.2,
+          "opening_high": 25491.25,
+          "opening_low": 25345.2,
+          "range_high_before_confirmation": 25695.55,
+          "range_low_before_confirmation": 25345.2,
+          "range_high_before_breakout": 25660.55,
+          "range_low_before_breakout": 25345.2
+        },
+        "put_oi_wall": {
+          "strike": 25500.0,
+          "oi": 22653150.0,
+          "change_from_previous_close": 15438540.0
+        },
+        "call_oi_wall": {
+          "strike": 26000.0,
+          "oi": 16577860.0,
+          "change_from_previous_close": 1523600.0
+        },
+        "opening_trend": null,
+        "put_oi_buildup": {
+          "strike": 25500.0,
+          "oi": 22653150.0,
+          "change_from_previous_close": 15438540.0
+        },
+        "call_oi_buildup": {
+          "strike": 25650.0,
+          "oi": 6162390.0,
+          "change_from_previous_close": 4224480.0
+        },
+        "nearest_put_oi_level": {
+          "strike": 25700.0,
+          "oi": 3274180.0,
+          "change_from_previous_close": 2756325.0
+        },
+        "nearest_call_oi_level": {
+          "strike": 25750.0,
+          "oi": 3735875.0,
+          "change_from_previous_close": 2036450.0
+        },
+        "swing_levels": [
+          25141.8,
+          25190.25,
+          25215.4,
+          25242.5,
+          25255.6,
+          25270.15,
+          25289.05,
+          25310.15,
+          25337.6,
+          25373.65,
+          25387.0,
+          25416.4,
+          25438.45,
+          25444.55,
+          25476.8,
+          25491.65,
+          25506.35,
+          25514.3,
+          25517.85,
+          25525.95,
+          25541.75,
+          25543.65,
+          25552.8,
+          25557.65,
+          25572.35
+        ],
+        "confirmation_close": 25700.4,
+        "confirmation_body_fraction": 0.4611398963731498,
+        "confirmation_close_strength": 0.8652849740933346,
+        "entry_levels": [
+          25104.8,
+          25141.8,
+          25190.25,
+          25215.4,
+          25242.5,
+          25255.6,
+          25270.15,
+          25289.05,
+          25310.15,
+          25337.6,
+          25345.2,
+          25373.65,
+          25387.0,
+          25416.4,
+          25438.45,
+          25444.55,
+          25476.8,
+          25491.25,
+          25491.65,
+          25500.0,
+          25506.35,
+          25514.3,
+          25517.85,
+          25525.95,
+          25541.75,
+          25543.65,
+          25552.8,
+          25557.65,
+          25572.35,
+          25650.0,
+          25660.55,
+          26000.0
+        ],
+        "invalidation_level": 25683.7,
+        "setup": "BREAKOUT_HOLD",
+        "trigger_level": 25660.55,
+        "next_opposing_level": 26000.0,
+        "room_points": 299.65000000000146,
+        "structural_risk_points": 16.649999999997817,
+        "structure_rr": 17.996996996999442,
+        "entry_model": "LEVEL_CANDLE_AND_STRIKE_OI_V2",
+        "level_reference_age_seconds": 304.89,
+        "strike_oi_confirmation": [
+          {
+            "strike": 25650.0,
+            "side": "ce",
+            "oi": 6012175.0,
+            "volume": 164136310.0,
+            "iv": 11.740321961531597,
+            "iv_change_5m": 0.212,
+            "iv_comparison_available": true,
+            "delta": 0.60439,
+            "gamma": 0.00133,
+            "theta": -20.80538,
+            "change_since_morning": 4074265.0,
+            "change_from_previous_day": 4074265.0,
+            "change_over_5m": -150215.0,
+            "premium_change_over_5m": 7.25
+          },
+          {
+            "strike": 25650.0,
+            "side": "pe",
+            "oi": 5650970.0,
+            "volume": 32390150.0,
+            "iv": 14.330634169332185,
+            "iv_change_5m": 0.114,
+            "iv_comparison_available": true,
+            "delta": -0.41328,
+            "gamma": 0.0011,
+            "theta": -17.53879,
+            "change_since_morning": 5412355.0,
+            "change_from_previous_day": 5412355.0,
+            "change_over_5m": 954265.0,
+            "premium_change_over_5m": -2.700000000000003
+          }
+        ],
+        "oi_confirmation_strike": 25650.0,
+        "direction_checks": {
+          "BUY_CE": {
+            "allowed": true,
+            "reason": "Confirmed level event with sufficient room",
+            "trigger_level": 25660.55,
+            "setup": "BREAKOUT_HOLD",
+            "room_points": 299.65000000000146,
+            "structure_rr": 17.996996996999442,
+            "oi_confirmed_levels": [
+              25289.05,
+              25310.15,
+              25387.0,
+              25416.4,
+              25438.45,
+              25444.55,
+              25476.8,
+              25491.25,
+              25491.65,
+              25500.0,
+              25506.35,
+              25514.3,
+              25517.85,
+              25525.95,
+              25541.75,
+              25543.65,
+              25552.8,
+              25557.65,
+              25572.35,
+              25650.0,
+              25660.55
+            ]
+          },
+          "BUY_PE": {
+            "allowed": false,
+            "reason": "Price has not held directional confirmation",
+            "trigger_level": null,
+            "setup": null,
+            "room_points": null,
+            "structure_rr": null,
+            "oi_confirmed_levels": []
+          }
+        },
+        "assessed_epoch": 1795158001.69527,
+        "theta_horizon_minutes": 35,
+        "max_hold_minutes": 35,
+        "modeled_holding_theta_points": 1.1105232,
+        "adaptive_feedback": {
+          "basis": "CLOSED_PAPER_SETUP_WALK_FORWARD",
+          "setup_key": [
+            "NIFTY",
+            "NATIVE:BREAKOUT_HOLD",
+            "CE"
+          ],
+          "closed_trades": 0,
+          "independent_days": 0,
+          "quality_adjustment": 0.0,
+          "paused": false,
+          "exit_policy": "STANDARD",
+          "reason": "Insufficient independent closed outcomes"
+        },
+        "lot_sizing": {
+          "basis": "Strict 1-lot capital shield (requires >= +Rs.1,200 banked intraday profit to scale)",
+          "lots": 1,
+          "risk_budget_rs": 650.0,
+          "probability_estimated": false
+        },
+        "trade_quality": {
+          "allowed": true,
+          "score": 100,
+          "components": {
+            "greeks": 100.0,
+            "structure": 100.0,
+            "option_flow": 100.0,
+            "regime": 100.0
+          },
+          "greeks": {
+            "greek_supported": true,
+            "greek_score": 100.0,
+            "greek_veto_reasons": [],
+            "delta": 0.46546,
+            "gamma": 0.00134,
+            "theta": -20.82231,
+            "iv": 12.053000030337836,
+            "iv_change_5m": 0.231,
+            "iv_trend_available": true,
+            "holding_minutes": 20,
+            "modeled_decay_points": 1.1105,
+            "theta_to_directional_gain": 0.2708
+          },
+          "factors": {
+            "delta_band": "MODERATE",
+            "iv_trend": "STABLE_OR_RISING",
+            "theta_load": "LOW",
+            "structure": "BREAKOUT_HOLD",
+            "regime": "HIGH_IV_VEGA_MOMENTUM"
+          },
+          "multi_horizon": {
+            "decision": {
+              "multi_horizon_supported": true,
+              "alignment_score": 65,
+              "veto_reasons": []
+            },
+            "snapshot_epoch": 1795158001.6505578,
+            "horizons": {
+              "5m": {
+                "available": true,
+                "reference_epoch": 1795157696.7589808,
+                "reference_age_seconds": 304.89,
+                "ce_oi_change": 1590030.0,
+                "pe_oi_change": 3961815.0,
+                "dominant_writer": "PUT_SIDE_RELATIVE_BUILDUP",
+                "ce_iv_change": 0.26956551152407265,
+                "pe_iv_change": 0.004419088398315095,
+                "ce_delta_change": 0.007391428571428549,
+                "pe_delta_change": 0.0067599999999999804,
+                "atm_ce": {
+                  "iv_change": 0.2593411429665089,
+                  "delta_change": 0.007769999999999944,
+                  "absolute_delta_change": 0.007769999999999944
+                },
+                "atm_pe": {
+                  "iv_change": -0.029606151511263334,
+                  "delta_change": 0.006890000000000007,
+                  "absolute_delta_change": -0.006890000000000007
+                }
+              },
+              "10m": {
+                "available": true,
+                "reference_epoch": 1795157393.91341,
+                "reference_age_seconds": 607.74,
+                "ce_oi_change": -2932670.0,
+                "pe_oi_change": 5582525.0,
+                "dominant_writer": "PUT_SIDE_RELATIVE_BUILDUP",
+                "ce_iv_change": 1.094674005085216,
+                "pe_iv_change": -0.5106433211472721,
+                "ce_delta_change": 0.06752714285714283,
+                "pe_delta_change": 0.05337142857142856,
+                "atm_ce": {
+                  "iv_change": 1.0288607080370227,
+                  "delta_change": 0.07467999999999997,
+                  "absolute_delta_change": 0.07467999999999997
+                },
+                "atm_pe": {
+                  "iv_change": -0.4617331952102983,
+                  "delta_change": 0.05781999999999998,
+                  "absolute_delta_change": -0.05781999999999998
+                }
+              },
+              "15m": {
+                "available": true,
+                "reference_epoch": 1795157098.1231322,
+                "reference_age_seconds": 903.53,
+                "ce_oi_change": -3282565.0,
+                "pe_oi_change": 6700200.0,
+                "dominant_writer": "PUT_SIDE_RELATIVE_BUILDUP",
+                "ce_iv_change": 1.1379251354014854,
+                "pe_iv_change": -0.7035891894121686,
+                "ce_delta_change": 0.06196571428571428,
+                "pe_delta_change": 0.049211428571428566,
+                "atm_ce": {
+                  "iv_change": 1.0501536798757538,
+                  "delta_change": 0.07070999999999994,
+                  "absolute_delta_change": 0.07070999999999994
+                },
+                "atm_pe": {
+                  "iv_change": -0.6924768970692288,
+                  "delta_change": 0.05432999999999999,
+                  "absolute_delta_change": -0.05432999999999999
+                }
+              },
+              "30m": {
+                "available": true,
+                "reference_epoch": 1795156195.7143729,
+                "reference_age_seconds": 1805.94,
+                "ce_oi_change": -4365335.0,
+                "pe_oi_change": 13441740.0,
+                "dominant_writer": "PUT_SIDE_RELATIVE_BUILDUP",
+                "ce_iv_change": 1.3273747061870018,
+                "pe_iv_change": -0.44809520643907164,
+                "ce_delta_change": 0.10675571428571426,
+                "pe_delta_change": 0.08083857142857143,
+                "atm_ce": {
+                  "iv_change": 1.2742210294987864,
+                  "delta_change": 0.11589999999999995,
+                  "absolute_delta_change": 0.11589999999999995
+                },
+                "atm_pe": {
+                  "iv_change": -0.42270605060238786,
+                  "delta_change": 0.08713000000000004,
+                  "absolute_delta_change": -0.08713000000000004
+                }
+              },
+              "1h": {
+                "available": true,
+                "reference_epoch": 1795154397.3917136,
+                "reference_age_seconds": 3604.26,
+                "ce_oi_change": -13203515.0,
+                "pe_oi_change": 19945120.0,
+                "dominant_writer": "PUT_SIDE_RELATIVE_BUILDUP",
+                "ce_iv_change": 0.8529637376474637,
+                "pe_iv_change": -1.6555135612034746,
+                "ce_delta_change": 0.2062042857142857,
+                "pe_delta_change": 0.1499457142857143,
+                "atm_ce": {
+                  "iv_change": 0.8488533869561508,
+                  "delta_change": 0.21913,
+                  "absolute_delta_change": 0.21913
+                },
+                "atm_pe": {
+                  "iv_change": -1.6565896520695542,
+                  "delta_change": 0.15851000000000004,
+                  "absolute_delta_change": -0.15851000000000004
+                }
+              },
+              "4h": {
+                "available": false,
+                "reference_epoch": null,
+                "reference_age_seconds": null,
+                "ce_oi_change": null,
+                "pe_oi_change": null,
+                "dominant_writer": "UNAVAILABLE",
+                "ce_iv_change": null,
+                "pe_iv_change": null,
+                "ce_delta_change": null,
+                "pe_delta_change": null,
+                "atm_ce": null,
+                "atm_pe": null
+              },
+              "morning": {
+                "available": true,
+                "reference_epoch": 1795146300.646139,
+                "reference_age_seconds": 11701.0,
+                "ce_oi_change": 20654855.0,
+                "pe_oi_change": 28043275.0,
+                "dominant_writer": "PUT_SIDE_RELATIVE_BUILDUP",
+                "ce_iv_change": -0.46289992211243053,
+                "pe_iv_change": null,
+                "ce_delta_change": 0.3646428571428571,
+                "pe_delta_change": null,
+                "atm_ce": {
+                  "iv_change": -0.5569251128921078,
+                  "delta_change": 0.37573,
+                  "absolute_delta_change": 0.37573
+                },
+                "atm_pe": {
+                  "iv_change": -5.887934043543883,
+                  "delta_change": 0.25586,
+                  "absolute_delta_change": -0.25586
+                }
+              }
+            }
+          },
+          "opposing_walls": [],
+          "failure_factors": [],
+          "score_basis": "Rule-based decision evidence, not a profit probability",
+          "learned_adjustment": 0
+        },
+        "entry_quote": {
+          "received_epoch": 1795158001.649365,
+          "decision_epoch": 1795158001.8119957,
+          "modeled_entry_price_basis": "EXECUTABLE_ASK_PLUS_0.1PCT_SLIPPAGE",
+          "last_price": 105.4,
+          "top_bid_price": 105.45,
+          "top_ask_price": 105.7,
+          "top_bid_quantity": 2080,
+          "top_ask_quantity": 130
+        }
+      },
+      "exit_diagnostics": {
+        "peak_net_pnl": -22.24999999999963
+      }
+    },
+    {
+      "timestamp": "2026-11-20 12:37:17",
+      "exit_timestamp": "2026-11-20 12:43:08",
+      "index": "NIFTY",
+      "contract": "25750_CE",
+      "lots": 1,
+      "qty": 65,
+      "spot_at_entry": 25714.25,
+      "oi_diff_lakhs": -45.62,
+      "entry_price": 109.95,
+      "exit_price": 118.8,
+      "gross_pnl": 575.25,
+      "net_pnl": 510.75,
+      "initial_risk_points": 6.82,
+      "r_multiple": 1.3,
+      "learning_r_multiple": 1.152154,
+      "learning_risk_rs": 443.3,
+      "learning_reward_basis": "NET_AFTER_MODELED_CHARGES",
+      "state_vec": [
+        0.9124,
+        0.268,
+        0.3692,
+        0.6,
+        -0.8,
+        -1.5,
+        0.94,
+        2.0,
+        1.0,
+        0.6856
+      ],
+      "exit_reason": "ASYMMETRIC_TRAIL_PROFIT",
+      "rule_used": "LEVEL_V2 BREAKOUT_CONFIRMED & strike_oi=pe -> BUY_CE",
+      "data_health": "LIVE_CLEAN",
+      "market_structure": {
+        "allowed": true,
+        "ready": true,
+        "reason": "Confirmed level event with sufficient room",
+        "source": "INDEX_5M_OHLC",
+        "day_range_points": 367.3999999999978,
+        "min_body_fraction": 0.4,
+        "min_close_fraction": 0.6,
+        "confirm_window_sec": 600,
+        "confirmation_age_seconds": 137.21062564849854,
+        "mtf_sr": {
+          "htf_4h_levels": [
+            25077.55,
+            25104.8,
+            25141.8,
+            25142.95,
+            25190.25,
+            25246.35,
+            25267.3,
+            25337.6,
+            25384.8,
+            25387.0,
+            25390.8,
+            25501.35
+          ],
+          "mtf_15m_levels": [
+            25104.8,
+            25242.5,
+            25255.6,
+            25310.15,
+            25344.55,
+            25345.2,
+            25373.65,
+            25379.1,
+            25387.0,
+            25444.55,
+            25476.8,
+            25491.65,
+            25514.3,
+            25517.85,
+            25543.65,
+            25572.35
+          ],
+          "ltf_5m_levels": [
+            25438.45,
+            25476.8,
+            25497.25,
+            25506.35,
+            25517.85,
+            25525.95,
+            25541.75,
+            25543.65,
+            25552.8,
+            25557.65,
+            25572.35,
+            25644.1
+          ],
+          "multi_bounce_zones": [
+            {
+              "level": 25141.8,
+              "touches": 4,
+              "support_bounces": 4,
+              "resistance_rejections": 0,
+              "role": "STRONG_SUPPORT"
+            },
+            {
+              "level": 25190.25,
+              "touches": 6,
+              "support_bounces": 2,
+              "resistance_rejections": 4,
+              "role": "STRONG_RESISTANCE"
+            },
+            {
+              "level": 25215.4,
+              "touches": 9,
+              "support_bounces": 8,
+              "resistance_rejections": 1,
+              "role": "STRONG_SUPPORT"
+            },
+            {
+              "level": 25242.5,
+              "touches": 9,
+              "support_bounces": 4,
+              "resistance_rejections": 5,
+              "role": "STRONG_RESISTANCE"
+            },
+            {
+              "level": 25255.6,
+              "touches": 5,
+              "support_bounces": 1,
+              "resistance_rejections": 4,
+              "role": "STRONG_RESISTANCE"
+            },
+            {
+              "level": 25270.15,
+              "touches": 4,
+              "support_bounces": 1,
+              "resistance_rejections": 3,
+              "role": "STRONG_RESISTANCE"
+            },
+            {
+              "level": 25289.05,
+              "touches": 7,
+              "support_bounces": 3,
+              "resistance_rejections": 4,
+              "role": "STRONG_RESISTANCE"
+            },
+            {
+              "level": 25310.15,
+              "touches": 3,
+              "support_bounces": 1,
+              "resistance_rejections": 2,
+              "role": "STRONG_RESISTANCE"
+            },
+            {
+              "level": 25337.6,
+              "touches": 7,
+              "support_bounces": 4,
+              "resistance_rejections": 3,
+              "role": "STRONG_SUPPORT"
+            },
+            {
+              "level": 25373.65,
+              "touches": 8,
+              "support_bounces": 1,
+              "resistance_rejections": 7,
+              "role": "STRONG_RESISTANCE"
+            },
+            {
+              "level": 25387.0,
+              "touches": 7,
+              "support_bounces": 4,
+              "resistance_rejections": 3,
+              "role": "STRONG_SUPPORT"
+            },
+            {
+              "level": 25416.4,
+              "touches": 3,
+              "support_bounces": 3,
+              "resistance_rejections": 0,
+              "role": "STRONG_SUPPORT"
+            },
+            {
+              "level": 25438.45,
+              "touches": 3,
+              "support_bounces": 3,
+              "resistance_rejections": 0,
+              "role": "STRONG_SUPPORT"
+            },
+            {
+              "level": 25476.8,
+              "touches": 9,
+              "support_bounces": 2,
+              "resistance_rejections": 7,
+              "role": "STRONG_RESISTANCE"
+            },
+            {
+              "level": 25491.65,
+              "touches": 5,
+              "support_bounces": 3,
+              "resistance_rejections": 2,
+              "role": "STRONG_SUPPORT"
+            },
+            {
+              "level": 25506.35,
+              "touches": 5,
+              "support_bounces": 5,
+              "resistance_rejections": 0,
+              "role": "STRONG_SUPPORT"
+            },
+            {
+              "level": 25525.95,
+              "touches": 8,
+              "support_bounces": 4,
+              "resistance_rejections": 4,
+              "role": "STRONG_SUPPORT"
+            },
+            {
+              "level": 25541.75,
+              "touches": 9,
+              "support_bounces": 4,
+              "resistance_rejections": 5,
+              "role": "STRONG_RESISTANCE"
+            },
+            {
+              "level": 25557.65,
+              "touches": 7,
+              "support_bounces": 3,
+              "resistance_rejections": 4,
+              "role": "STRONG_RESISTANCE"
+            },
+            {
+              "level": 25572.35,
+              "touches": 4,
+              "support_bounces": 0,
+              "resistance_rejections": 4,
+              "role": "STRONG_RESISTANCE"
+            }
+          ],
+          "multi_bounce_levels": [
+            25141.8,
+            25190.25,
+            25215.4,
+            25242.5,
+            25255.6,
+            25270.15,
+            25289.05,
+            25310.15,
+            25337.6,
+            25373.65,
+            25387.0,
+            25416.4,
+            25438.45,
+            25476.8,
+            25491.65,
+            25506.35,
+            25525.95,
+            25541.75,
+            25557.65,
+            25572.35
+          ]
+        },
+        "levels": {
+          "previous_day_high": 25514.3,
+          "previous_day_low": 25104.8,
+          "day_high": 25712.6,
+          "day_low": 25345.2,
+          "opening_high": 25491.25,
+          "opening_low": 25345.2,
+          "range_high_before_confirmation": 25703.0,
+          "range_low_before_confirmation": 25345.2,
+          "range_high_before_breakout": 25695.55,
+          "range_low_before_breakout": 25345.2
+        },
+        "put_oi_wall": {
+          "strike": 25500.0,
+          "oi": 23178025.0,
+          "change_from_previous_close": 15963415.0
+        },
+        "call_oi_wall": {
+          "strike": 26000.0,
+          "oi": 16697590.0,
+          "change_from_previous_close": 1643330.0
+        },
+        "opening_trend": null,
+        "put_oi_buildup": {
+          "strike": 25500.0,
+          "oi": 23178025.0,
+          "change_from_previous_close": 15963415.0
+        },
+        "call_oi_buildup": {
+          "strike": 25700.0,
+          "oi": 10743590.0,
+          "change_from_previous_close": 5300360.0
+        },
+        "nearest_put_oi_level": {
+          "strike": 25700.0,
+          "oi": 5134545.0,
+          "change_from_previous_close": 4616690.0
+        },
+        "nearest_call_oi_level": {
+          "strike": 25750.0,
+          "oi": 4730830.0,
+          "change_from_previous_close": 3031405.0
+        },
+        "swing_levels": [
+          25141.8,
+          25190.25,
+          25215.4,
+          25242.5,
+          25255.6,
+          25270.15,
+          25289.05,
+          25310.15,
+          25337.6,
+          25373.65,
+          25387.0,
+          25416.4,
+          25438.45,
+          25444.55,
+          25476.8,
+          25491.65,
+          25506.35,
+          25514.3,
+          25517.85,
+          25525.95,
+          25541.75,
+          25543.65,
+          25552.8,
+          25557.65,
+          25572.35
+        ],
+        "confirmation_close": 25710.3,
+        "confirmation_body_fraction": 0.5029354207435973,
+        "confirmation_close_strength": 0.9099804305284016,
+        "entry_levels": [
+          25104.8,
+          25141.8,
+          25190.25,
+          25215.4,
+          25242.5,
+          25255.6,
+          25270.15,
+          25289.05,
+          25310.15,
+          25337.6,
+          25345.2,
+          25373.65,
+          25387.0,
+          25416.4,
+          25438.45,
+          25444.55,
+          25476.8,
+          25491.25,
+          25491.65,
+          25500.0,
+          25506.35,
+          25514.3,
+          25517.85,
+          25525.95,
+          25541.75,
+          25543.65,
+          25552.8,
+          25557.65,
+          25572.35,
+          25695.55,
+          25700.0,
+          26000.0
+        ],
+        "invalidation_level": 25700.0,
+        "setup": "BREAKOUT_CONFIRMED",
+        "trigger_level": 25700.0,
+        "next_opposing_level": 26000.0,
+        "room_points": 285.75,
+        "structural_risk_points": 14.25,
+        "structure_rr": 20.05263157894737,
+        "entry_model": "LEVEL_CANDLE_AND_STRIKE_OI_V2",
+        "level_reference_age_seconds": 319.19,
+        "strike_oi_confirmation": [
+          {
+            "strike": 25700.0,
+            "side": "pe",
+            "oi": 6049875.0,
+            "volume": 33808775.0,
+            "iv": 14.792915555596492,
+            "iv_change_5m": 0.204,
+            "iv_comparison_available": true,
+            "delta": -0.45472,
+            "gamma": 0.00109,
+            "theta": -18.30207,
+            "change_since_morning": 5532020.0,
+            "change_from_previous_day": 5532020.0,
+            "change_over_5m": 915330.0,
+            "premium_change_over_5m": -8.549999999999997
+          }
+        ],
+        "oi_confirmation_strike": 25700.0,
+        "direction_checks": {
+          "BUY_CE": {
+            "allowed": true,
+            "reason": "Confirmed level event with sufficient room",
+            "trigger_level": 25700.0,
+            "setup": "BREAKOUT_CONFIRMED",
+            "room_points": 285.75,
+            "structure_rr": 20.05263157894737,
+            "oi_confirmed_levels": [
+              25289.05,
+              25310.15,
+              25387.0,
+              25416.4,
+              25476.8,
+              25491.25,
+              25491.65,
+              25500.0,
+              25506.35,
+              25514.3,
+              25517.85,
+              25695.55,
+              25700.0
+            ]
+          },
+          "BUY_PE": {
+            "allowed": false,
+            "reason": "Price has not held directional confirmation",
+            "trigger_level": null,
+            "setup": null,
+            "room_points": null,
+            "structure_rr": null,
+            "oi_confirmed_levels": []
+          }
+        },
+        "assessed_epoch": 1795158437.236845,
+        "theta_horizon_minutes": 35,
+        "max_hold_minutes": 35,
+        "modeled_holding_theta_points": 1.0981205333333333,
+        "adaptive_feedback": {
+          "basis": "CLOSED_PAPER_SETUP_WALK_FORWARD",
+          "setup_key": [
+            "NIFTY",
+            "NATIVE:BREAKOUT_CONFIRMED",
+            "CE"
+          ],
+          "closed_trades": 0,
+          "independent_days": 0,
+          "quality_adjustment": 0.0,
+          "paused": false,
+          "exit_policy": "STANDARD",
+          "reason": "Insufficient independent closed outcomes"
+        },
+        "lot_sizing": {
+          "basis": "Strict 1-lot capital shield (requires >= +Rs.1,200 banked intraday profit to scale)",
+          "lots": 1,
+          "risk_budget_rs": 650.0,
+          "probability_estimated": false
+        },
+        "trade_quality": {
+          "allowed": true,
+          "score": 100,
+          "components": {
+            "greeks": 100.0,
+            "structure": 100.0,
+            "option_flow": 100.0,
+            "regime": 100.0
+          },
+          "greeks": {
+            "greek_supported": true,
+            "greek_score": 100.0,
+            "greek_veto_reasons": [],
+            "delta": 0.48594,
+            "gamma": 0.00138,
+            "theta": -20.58976,
+            "iv": 11.741055585360586,
+            "iv_change_5m": -0.102,
+            "iv_trend_available": true,
+            "holding_minutes": 20,
+            "modeled_decay_points": 1.0981,
+            "theta_to_directional_gain": 0.0931
+          },
+          "factors": {
+            "delta_band": "RESPONSIVE",
+            "iv_trend": "FALLING",
+            "theta_load": "LOW",
+            "structure": "BREAKOUT_CONFIRMED",
+            "regime": "HIGH_IV_VEGA_MOMENTUM"
+          },
+          "multi_horizon": {
+            "decision": {
+              "multi_horizon_supported": true,
+              "alignment_score": 65,
+              "veto_reasons": []
+            },
+            "snapshot_epoch": 1795158436.8688078,
+            "horizons": {
+              "5m": {
+                "available": true,
+                "reference_epoch": 1795158117.6831703,
+                "reference_age_seconds": 319.19,
+                "ce_oi_change": 419965.0,
+                "pe_oi_change": 1404975.0,
+                "dominant_writer": "PUT_SIDE_RELATIVE_BUILDUP",
+                "ce_iv_change": -0.1734623803022894,
+                "pe_iv_change": 0.21949039281292723,
+                "ce_delta_change": 0.030661428571428586,
+                "pe_delta_change": 0.023051428571428556,
+                "atm_ce": {
+                  "iv_change": -0.13955917510971716,
+                  "delta_change": 0.03160000000000007,
+                  "absolute_delta_change": 0.03160000000000007
+                },
+                "atm_pe": {
+                  "iv_change": 0.20368154293224983,
+                  "delta_change": 0.024249999999999994,
+                  "absolute_delta_change": -0.024249999999999994
+                }
+              },
+              "10m": {
+                "available": true,
+                "reference_epoch": 1795157816.3808289,
+                "reference_age_seconds": 620.49,
+                "ce_oi_change": 1957345.0,
+                "pe_oi_change": 3376100.0,
+                "dominant_writer": "PUT_SIDE_RELATIVE_BUILDUP",
+                "ce_iv_change": -0.242006232881068,
+                "pe_iv_change": 0.5515041880850278,
+                "ce_delta_change": 0.040335714285714294,
+                "pe_delta_change": 0.03016285714285712,
+                "atm_ce": {
+                  "iv_change": -0.24558803546142194,
+                  "delta_change": 0.041179999999999994,
+                  "absolute_delta_change": 0.041179999999999994
+                },
+                "atm_pe": {
+                  "iv_change": 0.5464057956597852,
+                  "delta_change": 0.03162999999999999,
+                  "absolute_delta_change": -0.03162999999999999
+                }
+              },
+              "15m": {
+                "available": true,
+                "reference_epoch": 1795157515.0680642,
+                "reference_age_seconds": 921.8,
+                "ce_oi_change": -1805960.0,
+                "pe_oi_change": 6598800.0,
+                "dominant_writer": "PUT_SIDE_RELATIVE_BUILDUP",
+                "ce_iv_change": 0.40847084368278913,
+                "pe_iv_change": 0.13967471949166516,
+                "ce_delta_change": 0.07670142857142857,
+                "pe_delta_change": 0.05868999999999998,
+                "atm_ce": {
+                  "iv_change": 0.3980101921192265,
+                  "delta_change": 0.08203000000000005,
+                  "absolute_delta_change": 0.08203000000000005
+                },
+                "atm_pe": {
+                  "iv_change": 0.19078297944140132,
+                  "delta_change": 0.06342999999999999,
+                  "absolute_delta_change": -0.06342999999999999
+                }
+              },
+              "30m": {
+                "available": true,
+                "reference_epoch": 1795156614.2604482,
+                "reference_age_seconds": 1822.61,
+                "ce_oi_change": -2846740.0,
+                "pe_oi_change": 11482575.0,
+                "dominant_writer": "PUT_SIDE_RELATIVE_BUILDUP",
+                "ce_iv_change": 0.8309956966276933,
+                "pe_iv_change": 0.06991976695805059,
+                "ce_delta_change": 0.11550714285714285,
+                "pe_delta_change": 0.08618428571428567,
+                "atm_ce": {
+                  "iv_change": 0.8030953040612232,
+                  "delta_change": 0.12442000000000003,
+                  "absolute_delta_change": 0.12442000000000003
+                },
+                "atm_pe": {
+                  "iv_change": 0.1476755355533541,
+                  "delta_change": 0.09365999999999997,
+                  "absolute_delta_change": -0.09365999999999997
+                }
+              },
+              "1h": {
+                "available": true,
+                "reference_epoch": 1795154814.8023121,
+                "reference_age_seconds": 3622.07,
+                "ce_oi_change": -14470885.0,
+                "pe_oi_change": 21554390.0,
+                "dominant_writer": "PUT_SIDE_RELATIVE_BUILDUP",
+                "ce_iv_change": 0.6485160882986162,
+                "pe_iv_change": -1.3150920185325545,
+                "ce_delta_change": 0.21457285714285715,
+                "pe_delta_change": 0.1514528571428571,
+                "atm_ce": {
+                  "iv_change": 0.6582917263538715,
+                  "delta_change": 0.22797000000000006,
+                  "absolute_delta_change": 0.22797000000000006
+                },
+                "atm_pe": {
+                  "iv_change": -1.2879802733728472,
+                  "delta_change": 0.16137999999999997,
+                  "absolute_delta_change": -0.16137999999999997
+                }
+              },
+              "4h": {
+                "available": false,
+                "reference_epoch": null,
+                "reference_age_seconds": null,
+                "ce_oi_change": null,
+                "pe_oi_change": null,
+                "dominant_writer": "UNAVAILABLE",
+                "ce_iv_change": null,
+                "pe_iv_change": null,
+                "ce_delta_change": null,
+                "pe_delta_change": null,
+                "atm_ce": null,
+                "atm_pe": null
+              },
+              "morning": {
+                "available": true,
+                "reference_epoch": 1795146300.646139,
+                "reference_age_seconds": 12136.22,
+                "ce_oi_change": 21337810.0,
+                "pe_oi_change": 30067635.0,
+                "dominant_writer": "PUT_SIDE_RELATIVE_BUILDUP",
+                "ce_iv_change": -0.9170447421648742,
+                "pe_iv_change": null,
+                "ce_delta_change": 0.3882357142857143,
+                "pe_delta_change": null,
+                "atm_ce": {
+                  "iv_change": -0.9780222212868726,
+                  "delta_change": 0.3992300000000001,
+                  "absolute_delta_change": 0.3992300000000001
+                },
+                "atm_pe": {
+                  "iv_change": -5.428993848078269,
+                  "delta_change": 0.27266999999999997,
+                  "absolute_delta_change": -0.27266999999999997
+                }
+              }
+            }
+          },
+          "opposing_walls": [],
+          "failure_factors": [],
+          "score_basis": "Rule-based decision evidence, not a profit probability",
+          "learned_adjustment": 0
+        },
+        "entry_quote": {
+          "received_epoch": 1795158436.8679812,
+          "decision_epoch": 1795158437.3429585,
+          "modeled_entry_price_basis": "EXECUTABLE_ASK_PLUS_0.1PCT_SLIPPAGE",
+          "last_price": 109.7,
+          "top_bid_price": 109.7,
+          "top_ask_price": 109.8,
+          "top_bid_quantity": 1365,
+          "top_ask_quantity": 650
+        }
+      },
+      "exit_diagnostics": {
+        "peak_net_pnl": 842.2500000000002
+      }
     }
   ],
   "pending_channel_calls": [],
@@ -3940,7 +5272,7 @@
     "2026-11-17": 2,
     "2026-11-18": 4,
     "2026-11-19": 2,
-    "2026-11-20": 2
+    "2026-11-20": 4
   },
   "daily_profit_protection": {
     "day": "2026-11-11",

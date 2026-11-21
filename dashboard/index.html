@@ -160,14 +160,229 @@
               <span class="bot-card-arrow">↗</span>
             </button>
           </div>
-          <section class="scanner-section" aria-label="Stock options scanners">
-            <div class="section-title">
-              <h2>Stock options scanners</h2>
-              <span id="scanner-observed"
-                >Recorded matches · awaiting data</span
-              >
+          <section class="scanner-section ob-terminal-section" aria-label="OrderBlock Institutional Terminal">
+            <!-- Market X-Ray / Breadth Bar -->
+            <div class="ob-xray-card">
+              <div class="ob-xray-header">
+                <div class="ob-xray-title-group">
+                  <span class="ob-radar-badge"><span class="ob-pulse-dot"></span> MARKET X-RAY</span>
+                  <h2>NSE F&amp;O Sector Breadth &amp; Flow</h2>
+                </div>
+                <div class="ob-breadth-stats" id="ob-breadth-summary">
+                  <span class="ob-breadth-pill bull" id="ob-pill-bull">▲ 31 Bullish</span>
+                  <span class="ob-breadth-pill bear" id="ob-pill-bear">▼ 1 Bearish</span>
+                  <span class="ob-breadth-pill neutral" id="ob-pill-ratio">31.0x Ratio</span>
+                  <span class="ob-status-timestamp" id="scanner-observed">Streaming 1.0s</span>
+                </div>
+              </div>
+              <div class="ob-distribution-track">
+                <div class="ob-distribution-fill bull" id="ob-bar-bull" style="width: 96.8%;"></div>
+                <div class="ob-distribution-fill bear" id="ob-bar-bear" style="width: 3.2%;"></div>
+              </div>
+              <div class="ob-sector-scroll" id="ob-sector-pills">
+                <!-- Dynamically populated sector badges -->
+              </div>
             </div>
-            <div class="scanner-grid">
+
+            <!-- Real-Time Activity Flow Stream Bar -->
+            <div class="ob-live-flow-bar">
+              <div class="ob-flow-badge">
+                <span class="ob-pulse-dot"></span> LIVE FLOW
+              </div>
+              <div class="ob-flow-ticker-track" id="ob-flow-ticker">
+                <!-- Live streaming event cards populated in real time -->
+              </div>
+              <div class="ob-stream-stat">
+                <span class="ob-stream-pulse-icon">⚡</span>
+                <span id="ob-tick-counter">1,482 ticks</span>
+                <span class="ob-stream-sep">·</span>
+                <span id="ob-throughput">1.0s stream</span>
+              </div>
+            </div>
+
+            <!-- View Toggle: OrderBlock Dual-Board Terminal vs Classic Scanner -->
+            <div class="ob-view-switcher">
+              <div class="ob-switcher-tabs">
+                <button class="ob-view-btn active" id="tab-ob-board" data-view="orderblock">
+                  <span class="ob-tab-icon">⚡</span> OrderBlock Terminal (Neural Matrix)
+                </button>
+                <button class="ob-view-btn" id="tab-classic-scanner" data-view="classic">
+                  <span class="ob-tab-icon">◫</span> Raw Scanners
+                </button>
+              </div>
+              <span class="ob-scan-info" id="scanner-coverage"></span>
+            </div>
+
+            <!-- OrderBlock Futuristic Cyberpunk Terminal (Exact 1:1 Layout) -->
+            <div class="ob-terminal-container" id="ob-dual-board-view">
+              <!-- Top Search & Micro-Breadth Bar -->
+              <div class="ob-terminal-topbar">
+                <div class="ob-search-wrapper">
+                  <span class="ob-search-icon">🔍</span>
+                  <input type="text" id="ob-stock-search" placeholder="Search stocks" autocomplete="off" />
+                  <kbd class="ob-kbd-hint">Ctrl K</kbd>
+                </div>
+                <div class="ob-top-breadth-histogram">
+                  <canvas id="ob-mini-histogram" width="180" height="26"></canvas>
+                  <div class="ob-hist-legend">
+                    <span class="ob-legend-item bull"><span class="ob-dot bull"></span> BULLISH (<strong id="ob-hist-bull-count">23</strong>)</span>
+                    <span class="ob-legend-item bear"><span class="ob-dot bear"></span> BEARISH (<strong id="ob-hist-bear-count">7</strong>)</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- The 3-Column Main Terminal Architecture -->
+              <div class="ob-main-layout">
+                <!-- Column 1: Left Sector Flow Streamgraph & Synaptic Spine -->
+                <div class="ob-col-flow">
+                  <div class="ob-col-header">
+                    <span class="ob-pulse-dot"></span>
+                    <h4>SECTOR BREADTH &amp; FLOW</h4>
+                  </div>
+                  <div class="ob-flow-wrapper">
+                    <!-- Sector performance list on left -->
+                    <div class="ob-sector-tree-list" id="ob-sector-tree-list"></div>
+                    <!-- Streamgraph Canvas with central synaptic spine -->
+                    <div class="ob-streamgraph-container">
+                      <canvas id="ob-streamgraph-canvas" width="160" height="420"></canvas>
+                      <div class="ob-synapse-spine" id="ob-synapse-spine">
+                        <div class="spine-junction top-bull"></div>
+                        <div class="spine-line"></div>
+                        <div class="spine-junction bottom-bear"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Column 2: Center 20+20 Synapse Matrix Grid -->
+                <div class="ob-col-matrix">
+                  <!-- Upper Section: 20 Bullish Synapse Cards -->
+                  <div class="ob-matrix-section bull-section">
+                    <div class="ob-section-header bull">
+                      <div class="ob-header-left">
+                        <span class="ob-dot bull-glow"></span>
+                        <h5>BULLISH MOMENTUM · 20 DEMAND CANDIDATES</h5>
+                      </div>
+                      <span class="ob-section-badge bull">LONG BUILD-UP</span>
+                    </div>
+                    <div class="ob-matrix-grid bull-grid" id="ob-matrix-bull-grid">
+                      <!-- 20 Bullish Cards populated dynamically -->
+                    </div>
+                  </div>
+
+                  <!-- Lower Section: 20 Bearish Synapse Cards -->
+                  <div class="ob-matrix-section bear-section">
+                    <div class="ob-section-header bear">
+                      <div class="ob-header-left">
+                        <span class="ob-dot bear-glow"></span>
+                        <h5>BEARISH MOMENTUM · 20 SUPPLY CANDIDATES</h5>
+                      </div>
+                      <span class="ob-section-badge bear">SHORT BUILD-UP</span>
+                    </div>
+                    <div class="ob-matrix-grid bear-grid" id="ob-matrix-bear-grid">
+                      <!-- 20 Bearish Cards populated dynamically -->
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Column 3: Right Top 3 Featured Sentinel Cards -->
+                <div class="ob-col-sentinels">
+                  <!-- Upper: Top 3 Bullish Sentinel Cards -->
+                  <div class="ob-sentinels-group bull-group">
+                    <div class="ob-col-header">
+                      <span class="ob-sentinel-badge bull">★ TOP 3 INSTITUTIONAL PICKS</span>
+                    </div>
+                    <div class="ob-sentinel-cards-stack" id="ob-bull-sentinels">
+                      <!-- 3 Featured Bull Cards with real mini canvas charts & level sliders -->
+                    </div>
+                  </div>
+
+                  <!-- Lower: Top 3 Bearish Sentinel Cards -->
+                  <div class="ob-sentinels-group bear-group">
+                    <div class="ob-col-header">
+                      <span class="ob-sentinel-badge bear">★ TOP 3 SUPPLY BREAKDOWNS</span>
+                    </div>
+                    <div class="ob-sentinel-cards-stack" id="ob-bear-sentinels">
+                      <!-- 3 Featured Bear Cards with real mini canvas charts & level sliders -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SVG Synapse Connector Overlay (Spans entire terminal) -->
+              <svg class="ob-synapse-svg-layer" id="ob-synapse-svg"></svg>
+
+              <!-- Floating Institutional HUD Popover (Exact match to Image 2) -->
+              <div class="ob-hud-floating-card" id="ob-floating-hud" hidden>
+                <div class="ob-hud-header">
+                  <div class="ob-hud-title-group">
+                    <span class="ob-hud-badge" id="ob-hud-badge">BULL</span>
+                    <h3 id="ob-hud-symbol">INDUSINDBK</h3>
+                    <span class="ob-hud-exchange">NSE</span>
+                    <strong id="ob-hud-price">₹1,003.00</strong>
+                    <span class="ob-hud-chg positive" id="ob-hud-chg">+8.59%</span>
+                  </div>
+                  <button class="ob-hud-close" id="ob-hud-close" title="Close inspector">✕</button>
+                </div>
+
+                <!-- 8-Metric Quant Matrix (2x4) -->
+                <div class="ob-hud-metric-grid">
+                  <div class="ob-hud-metric-cell">
+                    <small>RANK</small>
+                    <strong id="ob-hud-rank">#1</strong>
+                  </div>
+                  <div class="ob-hud-metric-cell">
+                    <small>CONV</small>
+                    <strong id="ob-hud-conv">4/4</strong>
+                  </div>
+                  <div class="ob-hud-metric-cell">
+                    <small>OI Δ</small>
+                    <strong id="ob-hud-oi" class="positive">▲ +12.4%</strong>
+                  </div>
+                  <div class="ob-hud-metric-cell">
+                    <small>OB STATUS</small>
+                    <strong id="ob-hud-ob-status">5m Confirmed</strong>
+                  </div>
+                  <div class="ob-hud-metric-cell">
+                    <small>SESSION VWAP</small>
+                    <strong id="ob-hud-vwap">₹982.54</strong>
+                  </div>
+                  <div class="ob-hud-metric-cell">
+                    <small>TARGET R1 / R2</small>
+                    <strong id="ob-hud-targets">₹1,008 / ₹1,014</strong>
+                  </div>
+                  <div class="ob-hud-metric-cell">
+                    <small>ENTRY Z / STOP S1</small>
+                    <strong id="ob-hud-zone-stop">₹1,003 / ₹994.6</strong>
+                  </div>
+                  <div class="ob-hud-metric-cell">
+                    <small>RULE</small>
+                    <strong id="ob-hud-rule">#1 Bullish Momentum</strong>
+                  </div>
+                </div>
+
+                <!-- Proprietary Interactive Candlestick Chart Canvas with Pinned Right-Axis Levels -->
+                <div class="ob-hud-chart-wrapper">
+                  <canvas id="ob-hud-chart-canvas" width="600" height="250"></canvas>
+                  <div class="ob-hud-axis-labels" id="ob-hud-axis-labels">
+                    <!-- Pinned flags: R2, R1, Z, S1, S2, S3 -->
+                  </div>
+                </div>
+
+                <div class="ob-hud-footer">
+                  <div class="ob-hud-rr-badge">
+                    <span>RISK / REWARD</span>
+                    <strong id="ob-hud-rr">1 : 2.5</strong>
+                  </div>
+                  <div class="ob-hud-actions">
+                    <button class="ob-hud-btn primary" id="ob-hud-launch-chart">Open in Full Terminal Chart ↗</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Classic Scanner Grid (Toggled) -->
+            <div class="scanner-grid" id="classic-scanner-view" hidden>
               <article class="panel scanner-panel">
                 <div class="scanner-heading">
                   <div>
@@ -191,7 +406,6 @@
                 <div id="bearish-scanner"></div>
               </article>
             </div>
-            <p class="scanner-coverage" id="scanner-coverage"></p>
           </section>
           <div class="desk-grid">
             <article class="panel structure-panel">
@@ -214,6 +428,12 @@
                 <span class="candle-timeframe">5 MIN CANDLES</span>
                 <div role="group" aria-label="Chart overlays">
                   <button
+                    class="selected"
+                    data-overlay="orderblocks"
+                    aria-pressed="true"
+                  >
+                    Order Blocks</button
+                  ><button
                     class="selected"
                     data-overlay="levels"
                     aria-pressed="true"
@@ -275,12 +495,15 @@
                 </div>
               </div>
               <div class="structure-legend">
-                <span><i class="legend-up"></i> Bullish candle</span
+                <span><i class="legend-ob-bull"></i> Demand OB [5m]</span
+                ><span><i class="legend-ob-bear"></i> Supply OB [5m]</span
+                ><span><i class="legend-ob-retest"></i> Retest</span
+                ><span><i class="legend-up"></i> Bullish candle</span
                 ><span><i class="legend-down"></i> Bearish candle</span
                 ><span><i class="legend-5m"></i> 5m S/R</span
                 ><span><i class="legend-15m"></i> 15m S/R</span
                 ><span><i class="legend-4h"></i> 4h S/R</span
-                ><span><i class="legend-event"></i> Recorded event</span
+                ><span><i class="legend-event"></i> Breakout</span
                 ><span id="desk-source">—</span>
               </div>
             </article>
@@ -486,6 +709,108 @@
           ><span id="updated">Waiting for data</span>
         </footer>
       </main>
+    </div>
+
+    <!-- OrderBlock Detail Modal -->
+    <div class="ob-modal-backdrop" id="ob-modal-backdrop" hidden>
+      <div class="ob-modal-dialog" role="dialog" aria-modal="true">
+        <div class="ob-modal-header">
+          <div class="ob-modal-symbol-info">
+            <span class="ob-modal-rank" id="ob-modal-rank">#1</span>
+            <div>
+              <h3 id="ob-modal-ticker">BLUESTARCO</h3>
+              <span class="ob-modal-sector" id="ob-modal-sector">F&amp;O · NSE</span>
+            </div>
+          </div>
+          <div class="ob-modal-badges">
+            <span class="ob-pick-badge" id="ob-modal-pick-badge">★ TOP PICK: 4/4 ALIGNMENT</span>
+            <button class="ob-modal-close" id="ob-modal-close" aria-label="Close modal">&times;</button>
+          </div>
+        </div>
+        <div class="ob-modal-body">
+          <div class="ob-modal-stat-grid">
+            <div class="ob-stat-box">
+              <small>CURRENT PRICE (LTP)</small>
+              <strong id="ob-modal-ltp">₹1,770.90</strong>
+              <span class="tone-pos" id="ob-modal-chg">+10.32%</span>
+            </div>
+            <div class="ob-stat-box highlight-zone">
+              <small id="ob-modal-zone-label">DEMAND ZONE (Z)</small>
+              <strong id="ob-modal-zone">₹1,754.20</strong>
+              <span class="ob-subtext" id="ob-modal-zone-sub">5m Institutional Base</span>
+            </div>
+            <div class="ob-stat-box">
+              <small>PRIMARY TARGET (R:R)</small>
+              <strong id="ob-modal-target">₹1,761.60</strong>
+              <span class="ob-subtext" id="ob-modal-rr">1 : 2.0 Risk/Reward</span>
+            </div>
+            <div class="ob-stat-box">
+              <small>SESSION VWAP</small>
+              <strong id="ob-modal-vwap-price">₹1,767.90</strong>
+              <span class="ob-subtext" id="ob-modal-vwap">+3.00 pts vs VWAP</span>
+            </div>
+          </div>
+
+          <!-- Multi-Tier Structural Support & Resistance Matrix -->
+          <div class="ob-modal-levels-matrix">
+            <div class="ob-levels-col support-col">
+              <div class="ob-levels-col-header">
+                <span class="ob-level-dot sup"></span>
+                <h5>SUPPORT TIERS (DEMAND &amp; STOPS)</h5>
+              </div>
+              <div class="ob-level-row">
+                <span class="ob-level-tag s1">S1 (Invalidation Stop)</span>
+                <strong id="ob-modal-s1">₹1,750.50</strong>
+                <small id="ob-modal-s1-dist">-0.21%</small>
+              </div>
+              <div class="ob-level-row">
+                <span class="ob-level-tag s2">S2 (Structural Base)</span>
+                <strong id="ob-modal-s2">₹1,747.60</strong>
+                <small id="ob-modal-s2-dist">-0.37%</small>
+              </div>
+              <div class="ob-level-row">
+                <span class="ob-level-tag s3">S3 (Session Low)</span>
+                <strong id="ob-modal-s3">₹1,603.00</strong>
+                <small id="ob-modal-s3-dist">Day Low</small>
+              </div>
+            </div>
+            <div class="ob-levels-col resist-col">
+              <div class="ob-levels-col-header">
+                <span class="ob-level-dot res"></span>
+                <h5>RESISTANCE TIERS (LIQUIDITY &amp; TARGETS)</h5>
+              </div>
+              <div class="ob-level-row">
+                <span class="ob-level-tag r1">R1 (Target 1 / Swing High)</span>
+                <strong id="ob-modal-r1">₹1,755.50</strong>
+                <small id="ob-modal-r1-mult">1 : 1.5 R:R</small>
+              </div>
+              <div class="ob-level-row">
+                <span class="ob-level-tag r2">R2 (Target 2 / Major EQH)</span>
+                <strong id="ob-modal-r2">₹1,756.80</strong>
+                <small id="ob-modal-r2-mult">1 : 2.5 R:R</small>
+              </div>
+              <div class="ob-level-row">
+                <span class="ob-level-tag r3">R3 (Target 3 / Expansion)</span>
+                <strong id="ob-modal-r3">₹1,772.00</strong>
+                <small id="ob-modal-r3-mult">1 : 3.5 R:R</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="ob-modal-rules-card">
+            <h4>SMC EXECUTION SPECIFICATION</h4>
+            <ul class="ob-rules-list">
+              <li><strong>Alignment Rule:</strong> <span id="ob-modal-rule">Top Pick: 4/4 Alignment (Trend + FVG + Volume + VWAP)</span></li>
+              <li><strong>Zone Status:</strong> <span id="ob-modal-state" class="ob-badge-state">RETEST IN PLAY</span></li>
+              <li><strong>Execution Trigger:</strong> Look for 5m rejection wick or reversal candle inside Entry Zone Z. Target R1/R2 with hard stop at S1.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ob-modal-footer">
+          <button class="ob-btn-primary" id="ob-modal-open-chart">Open in 5m Candlestick Chart ↗</button>
+          <button class="ob-btn-secondary" id="ob-modal-dismiss">Close</button>
+        </div>
+      </div>
     </div>
   </body>
 </html>

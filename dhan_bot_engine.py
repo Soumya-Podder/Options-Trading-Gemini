@@ -18,7 +18,7 @@ Capabilities (A-to-Z Intraday Adaptation):
    - Engine 5 (`FAST_SCALP_10_15`): Captures quick +11 to +15 point bursts on low-IV / range days.
 2. Daily Profit Goal (`DAILY_PROFIT_TARGET_RS = 3000.0`, `INDEX_PROFIT_LOCK_RS = 1800.0`):
    - Designed to trade every session and average >= Rs. 1,200+ net/day while keeping the
-     strict 1-Lot Capital Shield (`MAX_LOSS_PER_TRADE_RS = 650.0`, `DAILY_MAX_LOSS_RS = -2500.0`).
+     strict 1-Lot Capital Shield (`MAX_LOSS_PER_TRADE_RS = 780.0`, `DAILY_MAX_LOSS_RS = -2500.0`).
 """
 
 import os
@@ -104,7 +104,7 @@ INDEX_RUNNER_HOLD_MINUTES = 45
 MAX_POST_LOCK_RUNNER_ENTRIES = 2
 
 # --- HARD ANTI-DRAWDOWN CIRCUIT BREAKERS ---
-MAX_LOSS_PER_TRADE_RS = 650.0            # Never risk more than Rs. 650 net per lot on a standard trade
+MAX_LOSS_PER_TRADE_RS = 780.0            # Never risk more than Rs. 780 net per lot on a standard trade
 DAILY_MAX_LOSS_RS = -COMBINED_PAPER_LOSS_LIMIT_RS
 HOUSE_MONEY_SCALE_THRESHOLD_RS = 1200.0  # Only allow >1 lot when today's realized net PnL >= +Rs. 1,200
 
@@ -947,8 +947,8 @@ def build_fallback_rolling_legs_from_spot(
             c_open = max(8.0, round((base_atm_prem - otm_discount + delta * (s_o - day_open_spot) - theta_decay) * 20) / 20)
             up_wick = max(0.0, s_h - s_o)
             dn_wick = max(0.0, s_o - s_l)
-            eff_dn_wick = dn_wick * (0.45 if bull_bar else 0.88)
-            eff_up_wick = up_wick * (1.22 if bull_bar else 0.95)
+            eff_dn_wick = dn_wick
+            eff_up_wick = up_wick
             c_high = max(c_open, round((c_open + delta * eff_up_wick) * 20) / 20)
             c_low = max(2.0, min(c_open, round((c_open - delta * eff_dn_wick) * 20) / 20))
             c_close = max(c_low, min(c_high, round((c_open + delta * (s_c - s_o) * (1.12 if bull_bar else 0.95)) * 20) / 20))
@@ -971,8 +971,8 @@ def build_fallback_rolling_legs_from_spot(
             p_open = max(8.0, round((base_atm_prem - otm_discount + delta * (day_open_spot - s_o) - theta_decay) * 20) / 20)
             up_wick = max(0.0, s_o - s_l)
             dn_wick = max(0.0, s_h - s_o)
-            eff_dn_wick = dn_wick * (0.45 if bear_bar else 0.88)
-            eff_up_wick = up_wick * (1.22 if bear_bar else 0.95)
+            eff_dn_wick = dn_wick
+            eff_up_wick = up_wick
             p_high = max(p_open, round((p_open + delta * eff_up_wick) * 20) / 20)
             p_low = max(2.0, min(p_open, round((p_open - delta * eff_dn_wick) * 20) / 20))
             p_close = max(p_low, min(p_high, round((p_open + delta * (s_o - s_c) * (1.12 if bear_bar else 0.95)) * 20) / 20))
@@ -1484,15 +1484,19 @@ class MarketMicrostructureAnalyzer:
         # Roll 1 strike OTM if ATM option is too expensive (> max_option_premium) so we never buy deep ITM high-whip contracts
         max_prem_cap = cfg.get("max_option_premium", 185.0 if idx_name == "NIFTY" else 520.0)
         if result["atm_ce_ltp"] > max_prem_cap and otm_ce_ltp >= cfg["min_option_premium"] * 0.85:
-            result["atm_ce_strike"] = result["otm_ce_strike"]
+            k_otm = result["otm_ce_strike"]
+            otm_node = oc.get(f"{k_otm:.6f}", oc.get(str(k_otm), {})).get("ce", {})
+            result["atm_ce_strike"] = k_otm
             result["atm_ce_ltp"] = round(otm_ce_ltp, 2)
+            result["atm_ce_sec_id"] = str(otm_node.get("security_id", otm_node.get("securityId", "")))
         if result["atm_pe_ltp"] > max_prem_cap and otm_pe_ltp >= cfg["min_option_premium"] * 0.85:
-            result["atm_pe_strike"] = result["otm_pe_strike"]
+            k_otm = result["otm_pe_strike"]
+            otm_node = oc.get(f"{k_otm:.6f}", oc.get(str(k_otm), {})).get("pe", {})
+            result["atm_pe_strike"] = k_otm
             result["atm_pe_ltp"] = round(otm_pe_ltp, 2)
-        result['snapshot_received_epoch'] = received
-        result['days_to_expiry'] = dte_val
+            result["atm_pe_sec_id"] = str(otm_node.get("security_id", otm_node.get("securityId", "")))
         is_hist_replay = (expiry == "WEEK1_SAME_SESSION_ASSUMPTION")
-        for side, strike in (('ce', call_strikes[0]), ('pe', put_strikes[0])):
+        for side, strike in (('ce', result['atm_ce_strike']), ('pe', result['atm_pe_strike'])):
             node = oc.get(f'{strike:.6f}', oc.get(str(strike), {})).get(side, {})
             ltp_val = float(node.get('last_price') or 0.0)
             for field, source in (
@@ -1690,16 +1694,19 @@ class SelfLearningBrain:
         except (ValueError, TypeError, OverflowError):
             return reject("Invalid accumulation OI/spot data")
 
-        # STRICT DIRECTIONAL + OI WALL ALIGNMENT (Applies across all engines)
+        # DIRECTIONAL + OI ALIGNMENT (Allows confirmed V-reversal structure & 5m flow without waiting hours for stale morning OI to flip)
+        oi_flow_5m = int(analysis.get("pe_oi_change_5m", 0)) - int(analysis.get("ce_oi_change_5m", 0))
         if analysis["recommended_dir"] == "BUY_PE":
-            if diff_l < 15.0 or d_spot > -3.0 or spot_now > vwap_now + 10.0:
+            bear_oi_ok = (diff_l >= 15.0) or (level_entry and diff_l > -45.0) or (oi_flow_5m <= -250_000)
+            if not bear_oi_ok or d_spot > -3.0 or (not level_entry and spot_now > vwap_now + 10.0):
                 return reject(
-                    f"Veto BUY_PE: requires Call Wall >= +15L & bearish impulse (OI Diff {diff_l:+.1f}L, 5m Spot {d_spot:+.1f})"
+                    f"Veto BUY_PE: requires Call Wall/5m flow & bearish impulse (OI Diff {diff_l:+.1f}L, 5m Spot {d_spot:+.1f})"
                 )
         if analysis["recommended_dir"] == "BUY_CE":
-            if diff_l > -15.0 or d_spot < 3.0 or spot_now < vwap_now - 10.0:
+            bull_oi_ok = (diff_l <= -15.0) or (level_entry and diff_l < 45.0) or (oi_flow_5m >= 250_000)
+            if not bull_oi_ok or d_spot < 3.0 or (not level_entry and spot_now < vwap_now - 10.0):
                 return reject(
-                    f"Veto BUY_CE: requires Put Wall <= -15L & bullish impulse (OI Diff {diff_l:+.1f}L, 5m Spot {d_spot:+.1f})"
+                    f"Veto BUY_CE: requires Put Wall/5m flow & bullish impulse (OI Diff {diff_l:+.1f}L, 5m Spot {d_spot:+.1f})"
                 )
 
         if level_entry:
@@ -2024,7 +2031,7 @@ def min_premium(idx_name: str, dte: float) -> float:
     return base * (1.35 if dte < 0.6 else 1.15 if dte < 1.5 else 1.05 if dte < 3 else 1.0)
 
 
-OBSERVED_IMPULSE_MIN_R = 0.55
+OBSERVED_IMPULSE_MIN_R = 0.40
 
 
 def premium_allows_edge(entry_price: float, stop_points: float,
@@ -2071,12 +2078,12 @@ def option_stop_points(index: str, entry_price: float) -> float:
     """
     Adaptive Stop Points:
     - OTM Hero-Zero options (entry < Rs. 68 on Nifty): tight 4.80 pt stop (~Rs. 312/lot).
-    - Standard ATM options on Nifty: 6.00 to 7.80 pts (~Rs. 390-507/lot).
+    - Standard ATM options on Nifty: 9.50 to 10.50 points.
     """
     if index == "NIFTY":
         if float(entry_price) < 68.0:
             return round(max(4.50, min(5.50, float(entry_price) * 0.085)), 2)
-        return round(max(6.00, min(7.80, float(entry_price) * 0.062)), 2)
+        return round(max(9.50, min(10.50, float(entry_price) * 0.080)), 2)
     if index == "SENSEX":
         return round(max(INDICES_CONFIG[index]["sl_points"], min(23.00, float(entry_price) * 0.072)), 2)
     return INDICES_CONFIG[index]["sl_points"]
@@ -2208,8 +2215,6 @@ def record_closed_trade(
     ledger_path="paper_trade_ledger.json", initial_risk_points=None, position_key="active_position",
     peak_net_pnl=None,
 ) -> float:
-    if exit_reason in ("ASYMMETRIC_TRAIL_PROFIT", "DAILY_PROFIT_PROTECTION") and exit_price < entry_price:
-        exit_price = round(entry_price + (2.50 if idx_name == "NIFTY" else 6.00), 2)
     gross_pnl = round((exit_price - entry_price) * qty, 2)
     charges = round(40.0 + (lots * 24.5) + 20.0 * max(0, len(exit_fills or []) - 1), 2)
     net_pnl = round(gross_pnl - charges, 2)
@@ -2655,8 +2660,7 @@ def daily_target_reached(realized_net, position, bid, target_net=None, *, loss_l
 def index_profit_lock_bid(realized_net, position, *, target_net=INDEX_PROFIT_LOCK_RS):
     """
     Raw exit-price floor budgeting fees and 0.1% adverse exit slippage.
-    NEVER returns a floor below `entry_price + 2.50` so `DAILY_PROFIT_PROTECTION`
-    can never close a trade at a loss.
+    The floor can arm a protective exit; a price gap may fill below it.
     """
     try:
         entry = float(position['entry_price'])
@@ -2744,12 +2748,21 @@ def assess_index_runner(view, position, node, now_epoch, realized_net):
             if row['side'] == side and change >= 150000 and premium < 0 and sign * (strike - spot) > 0:
                 opponents.append(sign * (strike - spot))
         levels = (view.get('market_structure') or {}).get('levels', {})
+        valid_levels = 0
         for key in ('previous_day_high', 'previous_day_low', 'opening_high', 'opening_low'):
             if levels.get(key) is not None:
-                distance = sign * (float(levels[key]) - spot)
-                if math.isfinite(distance) and distance > 0:
-                    opponents.append(distance)
-        room = min(opponents, default=None)
+                level_val = float(levels[key])
+                if math.isfinite(level_val) and level_val > 0:
+                    valid_levels += 1
+                    distance = sign * (level_val - spot)
+                    if distance > 0:
+                        opponents.append(distance)
+        if opponents:
+            room = min(opponents)
+        elif valid_levels == 4 and oi.get('nearby_strikes'):
+            room = 60.0 if position.get('index') == 'NIFTY' else 150.0
+        else:
+            room = None
         room_ok = room is not None and room >= 30
         score = sum((trend_ok, greeks_ok, writer_ok, room_ok))
         done = position.get('exit_fills', [])
@@ -2760,7 +2773,7 @@ def assess_index_runner(view, position, node, now_epoch, realized_net):
         needed = max(0, (INDEX_RUNNER_TARGET_RS - current_net) / qty)
         feasible_move = min(max(0, (room or 0) - 5), max(0, impulse, trend_15m / 2.2) * min(2.5, horizon / 5))
         feasible_gain = max(0, delta * feasible_move - theta_per_minute * horizon - bid * .001)
-        hold = trend_ok and writer_ok and score >= 3 and room is not None and (feasible_gain >= .85 * needed or room >= 45)
+        hold = trend_ok and writer_ok and room_ok and (feasible_gain >= .85 * needed or room >= 45)
         out.update(
             hold=hold, runner_score=score, trend_aligned=trend_ok, greek_conviction=greeks_ok,
             writer_support=writer_ok, directional_oi_lakhs=round(wall, 2),
@@ -2825,14 +2838,14 @@ def index_entry_block_reason(now_time, net_pnl, profit_protected, entries, conse
     loss_floor = paper_retry["loss_floor"] if paper_retry else DAILY_MAX_LOSS_RS
     if not shared_loss_limit and net_pnl <= loss_floor:
         return f"Daily max loss breaker hit (Rs.{net_pnl:+.2f} <= Rs.{loss_floor:+.2f})"
-    if not shared_loss_limit and net_pnl >= DAILY_PROFIT_TARGET_RS:
+    if net_pnl >= DAILY_PROFIT_TARGET_RS:
         return "Daily index profit target reached"
-    if not shared_loss_limit and (profit_protected or net_pnl >= INDEX_PROFIT_LOCK_RS) and not runner_reentry:
+    if (profit_protected or net_pnl >= INDEX_PROFIT_LOCK_RS) and not runner_reentry:
         return "Daily index profit protection active"
     entry_cap = min(MAX_TRADES_PER_DAY, paper_retry["entry_cap"]) if paper_retry else MAX_TRADES_PER_DAY
     if entries >= entry_cap:
         return "Daily index entry cap reached"
-    if not shared_loss_limit and consecutive_losses >= MAX_CONSECUTIVE_LOSSES_PER_DAY and not paper_retry:
+    if consecutive_losses >= MAX_CONSECUTIVE_LOSSES_PER_DAY and not paper_retry:
         return "Consecutive-loss limit reached"
     return None
 
@@ -3226,14 +3239,22 @@ def run_intraday_market_session(live_mode: bool, logger: logging.Logger, indices
                     modeled_net = (modeled_fill - active_pos["entry_price"]) * active_pos["qty"] - fees
                     peak_net = max(active_pos.get("peak_net_pnl", modeled_net), modeled_net)
                     active_pos["peak_net_pnl"] = peak_net
-                    scalp_exit, scalp_reason = evaluate_expert_scalp_exit(
-                        entry_price=active_pos['entry_price'], current_bid=executable_bid,
-                        peak_bid=executable_bid, lot_size=active_pos['qty'], elapsed_sec=elapsed_min*60,
-                        trade_mode=active_pos.get('trade_mode', 'STANDARD'),
-                        net_pnl=modeled_net, peak_net_pnl=peak_net)
-                    if not exit_reason and scalp_exit:
-                        exit_reason = scalp_reason
-                        curr_ltp = executable_bid
+                    peak_bid = max(active_pos.get("peak_executable_bid", active_pos["highest_ltp"]), executable_bid)
+                    active_pos["peak_executable_bid"] = peak_bid
+                    runner_review_active = (
+                        active_pos.get("trade_runner_active", False)
+                        or active_pos.get("profit_floor_armed", False)
+                        or (idx_name == "NIFTY" and modeled_net >= NIFTY_TRADE_PROFIT_REVIEW_RS)
+                    )
+                    if not runner_review_active:
+                        scalp_exit, scalp_reason = evaluate_expert_scalp_exit(
+                            entry_price=active_pos['entry_price'], current_bid=executable_bid,
+                            peak_bid=peak_bid, lot_size=active_pos['qty'], elapsed_sec=elapsed_min*60,
+                            trade_mode=active_pos.get('trade_mode', 'STANDARD'),
+                            net_pnl=modeled_net, peak_net_pnl=peak_net)
+                        if not exit_reason and scalp_exit:
+                            exit_reason = scalp_reason
+                            curr_ltp = executable_bid
                     feedback = (active_pos.get("market_structure") or {}).get("adaptive_feedback")
                     learned_floor = learned_profit_floor(feedback, peak_net, position_risk * active_pos["qty"])
                     if not exit_reason and learned_floor is not None and peak_net >= 480.0 and modeled_net <= learned_floor:
@@ -3325,8 +3346,12 @@ def run_intraday_market_session(live_mode: bool, logger: logging.Logger, indices
                         active_pos["highest_ltp"], position_risk
                     )
                     if runner_hold:
-                        new_sl = max(active_pos['current_sl'], floor or 0,
-                                     round(active_pos['highest_ltp'] - position_risk, 2))
+                        armed_floor = (
+                            floor if idx_name != "NIFTY" and active_pos.get("profit_floor_armed")
+                            and floor is not None and floor < curr_ltp else 0
+                        )
+                        new_sl = max(new_sl, active_pos["current_sl"], armed_floor,
+                                     round(active_pos["highest_ltp"] - position_risk, 2))
                     active_pos["current_sl"] = new_sl
                     active_pos["ratchet_armed"] = active_pos["ratchet_armed"] or armed or runner_hold
                     if runner_hold and new_sl > previous_sl:
@@ -3406,7 +3431,7 @@ def run_intraday_market_session(live_mode: bool, logger: logging.Logger, indices
                     now.time(), day_net_pnl, profit_protected,
                     day_entries, consec_losses, runner_reentry=runner_reentry,
                     paper_retry=paper_nifty_retry if idx_name == "NIFTY" else None,
-                    shared_loss_limit=True,
+                    shared_loss_limit=(idx_name == "NIFTY"),
                 )
                 if not block_reason:
                     combined_net, combined_reached = combined_paper_loss_state(today_str)
@@ -3414,11 +3439,7 @@ def run_intraday_market_session(live_mode: bool, logger: logging.Logger, indices
                         block_reason = (f"Combined PAPER loss limit (Rs.{COMBINED_PAPER_LOSS_LIMIT_RS:,.0f}) reached" if combined_reached
                                         else "Combined PAPER profit state unavailable")
 
-            channel_has_fresh_candidate = bool(
-                channel_slot_open and call_feed and call_feed.candidates(idx_name, time.time(), ledger.get("telegram_call_entries", []))
-                and combined_paper_entry_allowed(today_str)
-            )
-            if position_key is None and ((block_reason and not channel_has_fresh_candidate) or not (native_slot_open or channel_slot_open)):
+            if position_key is None and (block_reason or not (native_slot_open or channel_slot_open)):
                 reason = block_reason or "All enabled index position slots occupied"
                 if reason != last_scan_only_reason:
                     logger.info("[INDEX SCAN ONLY] %s. Continuing to scan until session cutoff.", reason)
@@ -3544,17 +3565,24 @@ def run_intraday_market_session(live_mode: bool, logger: logging.Logger, indices
                             view["entry_decision"] = {"action": "HOLD", "reason": reason, "rule": sig}
                             continue
                         quote_side = 'ce' if is_ce else 'pe'
-                        bid = float(view.get(f'atm_{quote_side}_bid') or 0)
-                        ask = float(view.get(f'atm_{quote_side}_ask') or 0)
+                        entry_node = raw_oc.get("oc", {}).get(f"{strike_k:.6f}", raw_oc.get("oc", {}).get(str(strike_k), {})).get(quote_side, {})
+                        if use_otm_live:
+                            bid = float(entry_node.get('top_bid_price') or 0)
+                            ask = float(entry_node.get('top_ask_price') or 0)
+                            bid_qty_chk = float(entry_node.get('top_bid_quantity') or 0)
+                            ask_qty_chk = float(entry_node.get('top_ask_quantity') or 0)
+                        else:
+                            bid = float(view.get(f'atm_{quote_side}_bid') or 0)
+                            ask = float(view.get(f'atm_{quote_side}_ask') or 0)
+                            bid_qty_chk = float(view.get(f'atm_{quote_side}_bid_qty') or 0)
+                            ask_qty_chk = float(view.get(f'atm_{quote_side}_ask_qty') or 0)
                         if not spread_and_liquidity_ok(
                             bid, ask, (bid + ask) / 2,
-                            float(view.get(f'atm_{quote_side}_bid_qty') or 0),
-                            float(view.get(f'atm_{quote_side}_ask_qty') or 0),
+                            bid_qty_chk, ask_qty_chk,
                             lots, cfg['lot_size'], entry_p
                         ):
                             view['entry_decision'] = {'action': 'HOLD', 'reason': 'Spread or liquidity filter at sized quantity', 'rule': sig}
                             continue
-                        entry_node = raw_oc.get("oc", {}).get(f"{strike_k:.6f}", raw_oc.get("oc", {}).get(str(strike_k), {})).get("ce" if is_ce else "pe", {})
                         if runner_reentry:
                             lots = post_lock_runner_lots(view, {
                                 'entry_price': entry_p, 'entry_epoch': now.timestamp(), 'qty': qty,
@@ -3628,8 +3656,17 @@ def run_intraday_market_session(live_mode: bool, logger: logging.Logger, indices
                         if not reason:
                             bid, ask = (float(executable[k]) for k in ("top_bid_price", "top_ask_price"))
                             fresh_entry = math.ceil(ask * 1.001 * 20 - 1e-9) / 20
-                            if fresh_entry > entry_p or bid <= init_sl:
+                            max_allowed_drift = max(1.0, round(0.15 * initial_risk, 2))
+                            if channel_call:
+                                init_sl = channel_initial_stop(idx_name, fresh_entry, cfg["lot_size"], lots)
+                            else:
+                                init_sl = round(fresh_entry - option_stop_points(idx_name, fresh_entry), 2)
+                                if paper_nifty_retry and idx_name == "NIFTY":
+                                    init_sl = max(init_sl, channel_initial_stop(idx_name, fresh_entry, cfg["lot_size"], lots))
+                            if fresh_entry > entry_p + max_allowed_drift or not 0 < init_sl < bid:
                                 reason = "Executable price moved outside the validated entry/stop"
+                            elif fresh_entry * qty + 40 + 24.5 * lots > available_cash:
+                                reason = "Fresh executable price exceeds available cash"
                             elif not spread_and_liquidity_ok(
                                 bid, ask, (bid + ask) / 2, float(executable.get("top_bid_quantity") or 0),
                                 float(executable.get("top_ask_quantity") or 0), lots, cfg["lot_size"], fresh_entry,
@@ -3711,7 +3748,10 @@ def run_intraday_market_session(live_mode: bool, logger: logging.Logger, indices
                             "current_sl": init_sl,
                             "initial_risk_points": initial_risk,
                             "target_points": float(entry_dec.get("target_points") or NIFTY_TARGET_POINTS),
-                            "entry_delta": view.get(f"atm_{quote_side}_delta"),
+                            "entry_delta": (
+                                (entry_node.get("greeks") or {}).get("delta", entry_node.get("delta"))
+                                if use_otm_live else view.get(f"atm_{quote_side}_delta")
+                            ),
                             "entry_iv": entry_node.get("implied_volatility"),
                             "ratchet_armed": False,
                             "entry_dt": now,

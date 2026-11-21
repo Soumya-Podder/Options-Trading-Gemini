@@ -1,0 +1,56 @@
+Ran 478 tests
+Errors: 3
+Failures: 50
+ERROR: test_run_bot_session.ChannelExitRegressionTests.test_fresh_channel_signal_does_not_inherit_native_loss_cooldown | ValueError: not enough values to unpack (expected 2, got 0)
+ERROR: test_run_bot_session.EngineMaintenanceTests.test_profit_protected_session_keeps_scanning_without_reserving_entry | KeyError: 'spot'
+ERROR: test_stock_option_integration.IntegrationTests.test_unchanged_paper_state_is_not_written | TypeError: IntegrationTests.test_unchanged_paper_state_is_not_written.<locals>.evaluate() got an unexpected keyword argument 'combined_net'
+FAIL: test_index_option_replay.ReplayTests.test_incomplete_index_cli_exits_with_code_two | AssertionError: SystemExit not raised
+FAIL: test_index_option_replay.ReplayTests.test_missing_quote_history_is_not_reported_as_clean_zero_trades | + INCOMPLETE_DECISION_INPUTS
+FAIL: test_index_option_replay.ReplayTests.test_nifty_ratchet_waits_then_locks_and_never_lowers_stop | + (103.5, True)
+FAIL: test_index_option_replay.ReplayTests.test_profit_floor_is_armed_only_after_observed_gain | + DAILY_PROFIT_PROTECTION
+FAIL: test_index_option_replay.ReplayTests.test_runner_requires_fresh_supported_room_and_feasible_move | AssertionError: 0 != 1
+FAIL: test_index_option_replay.ReplayTests.test_single_lot_twenty_two_point_target_after_prior_daily_loss | + (122, 'TARGET_2_22_POINTS')
+FAIL: test_index_option_replay.ReplayTests.test_unvalidated_backtest_trade_does_not_train_or_create_fake_pnl | AssertionError: False is not true
+FAIL: test_learning_feedback.LearningFeedbackTests.test_exceptional_setup_can_size_three_but_depth_and_risk_cap_bind | AssertionError: 1 != 3
+FAIL: test_learning_feedback.LearningFeedbackTests.test_fresh_confirmed_setup_can_size_two_lots_without_learning_history | AssertionError: 1 != 2
+FAIL: test_learning_feedback.LearningFeedbackTests.test_size_up_needs_independent_days_and_sixty_percent_affordability | AssertionError: 1 != 2
+FAIL: test_learning_feedback.LearningFeedbackTests.test_size_up_requires_ten_trades_six_days_and_loss_reduces_it | AssertionError: 1 != 2
+FAIL: test_nifty_market_structure.BuyerFilterTests.test_dynamic_premium_boundaries | AssertionError: 60.75000000000001 != 65.25 within 7 places (4.499999999999993 difference)
+FAIL: test_nifty_market_structure.BuyerFilterTests.test_observed_edge_threshold_requires_sufficient_move | AssertionError: True is not false
+FAIL: test_nifty_market_structure.BuyerFilterTests.test_selected_put_theta_and_depth_are_hard_vetoes | + Theta / days-to-expiry filter
+FAIL: test_nifty_market_structure.BuyerFilterTests.test_theta_boundaries_and_no_early_bypass | AssertionError: True is not false
+FAIL: test_nifty_market_structure.BuyerFilterTests.test_veto_precedes_rule_creation_and_learning | + Premium too expensive vs expected impulse
+FAIL: test_nifty_market_structure.DailyTrendTests.test_six_point_move_can_generate_daily_direction_with_one_quadrant | + HOLD
+FAIL: test_nifty_market_structure.DailyTrendTests.test_structural_entry_requires_wall_and_verified_reference | AssertionError: True != False
+FAIL: test_nifty_market_structure.LevelEntryTests.test_valid_structure_blocked_by_wall_room_has_specific_decision_reason | + Insufficient room to nearest building OI wall
+FAIL: test_nifty_market_structure.MarketStructureTests.test_legacy_option_cache_is_trimmed_to_exclusive_end | AssertionError: None != {'timestamp': [1792554300.0], 'close': [100], 'oi': [1], 'volume': []}
+FAIL: test_nifty_market_structure.OITests.test_wall_direction | AssertionError: True is not false
+FAIL: test_nifty_market_structure.StructureQualityGateTests.test_observed_impulse_boundary | AssertionError: True is not false
+FAIL: test_nifty_market_structure.StructureQualityGateTests.test_room_setup_and_post_loss_boundaries (room=25, rr=1.35, setup='BREAKOUT_HOLD', loss=0) | AssertionError: False != True
+FAIL: test_nifty_market_structure.StructureQualityGateTests.test_room_setup_and_post_loss_boundaries (room=40, rr=2.19, setup='RETEST_CONFIRMED', loss=0) | AssertionError: True != False
+FAIL: test_nifty_market_structure.StructureQualityGateTests.test_room_setup_and_post_loss_boundaries (room=40, rr=2.09, setup='BREAKOUT_HOLD', loss=1) | AssertionError: True != False
+FAIL: test_nifty_market_structure.StructureQualityGateTests.test_room_setup_and_post_loss_boundaries (room=54.9, rr=2.0, setup='RETEST_CONFIRMED', loss=1) | AssertionError: True != False
+FAIL: test_nifty_market_structure.StructureQualityGateTests.test_v2_local_oi_replaces_basket_gate_but_keeps_theta_and_price_vetoes (theta=-20, impulse=30, local=True) | AssertionError: 35 != 20
+FAIL: test_run_bot_session.ChannelExitRegressionTests.test_sac_waits_for_activation_then_enters_without_chasing | AssertionError: {'index': 'NIFTY', 'market_structure': {'telegram_call': {'index': 'NIFTY', 'strike': 23200.0, 'option_type': 'CE', 'posted_epoch': 1793591326.0, 'source': 'Tradewithsac', 'source_url': 'alert', 'key': '2026-11-02:NIFTY:23200:CE:150:CURRENT', 'buy_above': 150.0, 'expiry': None, 'targets': [], 'entry_kind': 'ABOVE', 'requires_activation': False, 'first_received_epoch': 1793591334.0, 'activation_epoch': 1793592426.0, 'activation_received_epoch': 1793592426.0, 'activation_source_url': 'activation', 'resolved_expiry': '2026-11-03', 'expiry_basis': 'CURRENT_CHAIN', 'stop_target_basis': 'CHANNEL_TARGET_USER_FIXED_PREMIUM_STOP'}}, 'recommended_dir': 'BUY_CE', 'atm_ce_strike': 23200.0, 'atm_ce_sec_id': '123', 'atm_ce_ltp': 150.0, 'atm_ce_delta': 0.5, 'atm_ce_theta': -2.0, 'atm_ce_bid': 150, 'atm_ce_ask': 155, 'atm_ce_bid_qty': 130, 'atm_ce_ask_qty': 130} is not None
+FAIL: test_run_bot_session.ChannelLifecycleAuditTests.test_november_fourth_wait_activation_does_not_consume_early | AssertionError: {'index': 'NIFTY', 'strike': 23800.0, 'option_type': 'PE', 'posted_epoch': 1793766594.0, 'source': 'Tradewithsac', 'source_url': 'alert', 'key': '2026-11-04:NIFTY:23800:PE:152:CURRENT', 'buy_above': 152.0, 'expiry': None, 'targets': [], 'entry_kind': 'ABOVE', 'requires_activation': False, 'first_received_epoch': 1793766633.0} is not None
+FAIL: test_run_bot_session.ChannelNovemberThirdRegressionTests.test_buy_near_alert_matches_activation_and_preserves_targets | + (123.75, 126.25)
+FAIL: test_run_bot_session.ChannelNovemberThirdRegressionTests.test_explicit_range_is_never_widened_and_near_still_expires | + (170, 173)
+FAIL: test_run_bot_session.ChannelNovemberThirdRegressionTests.test_single_near_quote_and_modeled_fill_have_real_execution_room | AssertionError: 165.0 != 168.3 within 7 places (3.3000000000000114 difference)
+FAIL: test_run_bot_session.DualChannelFeedTests.test_late_retrieval_wrong_source_and_targets_do_not_rearm (kind='late_original') | -   'targets': []}]
+FAIL: test_run_bot_session.DualChannelFeedTests.test_late_retrieval_wrong_source_and_targets_do_not_rearm (kind='late_activation') | AssertionError: 'activation_epoch' unexpectedly found in {'index': 'NIFTY', 'strike': 23200.0, 'option_type': 'CE', 'posted_epoch': 1793591326.0, 'source': 'Tradewithsac', 'source_url': 'alert', 'key': '2026-11-02:NIFTY:23200:CE:150:CURRENT', 'buy_above': 150.0, 'expiry': None, 'targets': [], 'entry_kind': 'ABOVE', 'requires_activation': False, 'first_received_epoch': 1793591334.0, 'activation_epoch': 1793592526.0, 'activation_received_epoch': 1793592926.0, 'activation_source_url': 'update'}
+FAIL: test_run_bot_session.DualChannelFeedTests.test_prompt_pending_alert_reopens_only_on_matching_fresh_activation | AssertionError: False is not true
+FAIL: test_run_bot_session.EngineMaintenanceTests.test_channel_contract_requires_fresh_verified_trigger_and_direction | AssertionError: unexpectedly None
+FAIL: test_run_bot_session.EngineMaintenanceTests.test_channel_size_stays_within_native_risk_and_loss_limits | AssertionError: 2 != 3
+FAIL: test_run_bot_session.EngineMaintenanceTests.test_public_calls_parse_reposts_and_ignore_targets_and_external_instructions | -   'targets': []}]
+FAIL: test_run_bot_session.PersistenceFailureAuditTests.test_exhausted_file_replacements_are_reported_not_silently_successful (module='dhan_bot_engine') | AssertionError: 15 != 10
+FAIL: test_stock_data_quality.BacktestCoverageTests.test_current_replay_matches_five_day_live_history | AssertionError: 2 != 1
+FAIL: test_stock_option_integration.IntegrationTests.test_combined_loss_latches_and_excludes_sensex_and_flagged_stock | ?   ^
+FAIL: test_stock_option_integration.IntegrationTests.test_confirmation_window_boundaries_and_validation (age=0) | AssertionError: False != True
+FAIL: test_stock_option_integration.IntegrationTests.test_confirmation_window_boundaries_and_validation (age=299) | AssertionError: False != True
+FAIL: test_stock_option_integration.IntegrationTests.test_detailed_rejection_reason_and_qualified_metrics | AssertionError: unexpectedly None
+FAIL: test_stock_option_integration.IntegrationTests.test_old_last_trade_with_fresh_depth_receipt_can_be_evaluated | AssertionError: unexpectedly None
+FAIL: test_stock_option_integration.IntegrationTests.test_qualified_quote_and_fixed_exit_plan | AssertionError: unexpectedly None
+FAIL: test_stock_option_integration.IntegrationTests.test_spread_stop_room_rejects_recorded_recltd_and_allows_tighter_depth | + ['Spread consumes over 25% of effective stop distance']
+FAIL: test_stock_option_integration.IntegrationTests.test_strong_mover_expected_gain_floor_including_extended_plan | AssertionError: unexpectedly None
+FAIL: test_stock_option_integration.IntegrationTests.test_strong_mover_spread_and_iv_still_require_depth_and_risk | + ['Spread consumes over 25% of effective stop distance']
+FAIL: test_stock_option_integration.IntegrationTests.test_strong_setup_can_scale_only_with_cash_depth_and_reward_support | AssertionError: 1 != 2

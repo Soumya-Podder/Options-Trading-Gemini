@@ -320,7 +320,9 @@ class GeminiReviewTests(unittest.TestCase):
         analysis={'snapshot_received_epoch':before.timestamp()}
         evaluator=MagicMock()
         evaluator.analyze_setup.return_value={'approved':True}
-        with patch.object(gemini.engine,'datetime') as clock,patch.object(gemini,'candidate_context',return_value=self.context()):
+        context = {**self.context(), 'index': 'NIFTY', 'option_premium': 100,
+                   'one_lot_net_risk_rs': 682, 'max_allowed_risk_per_lot_rs': 780}
+        with patch.object(gemini.engine,'datetime') as clock,patch.object(gemini,'candidate_context',return_value=context):
             clock.now.side_effect=[before,after]
             result=gemini.select_with_gemini(MagicMock(),analysis,0,None,evaluator,MagicMock(return_value=('BUY_CE','rule')))
         self.assertEqual(result[0],'HOLD')

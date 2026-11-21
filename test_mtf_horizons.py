@@ -158,7 +158,7 @@ class LiquidityZoneTests(unittest.TestCase):
         result = analyze_mtf_liquidity_and_reversal_zones(bars, 'CE', 100.3)
         blocks = [z for z in result['zones']['15m'] if z['kind'] == 'UNMITIGATED_ORDER_BLOCK']
         self.assertTrue(blocks)
-        self.assertFalse(result['liquidity_clear'])
+        self.assertTrue(result['liquidity_clear'])
         bars[25]['high'] = 100.1
         result = analyze_mtf_liquidity_and_reversal_zones(bars, 'CE', 100.3)
         self.assertFalse([z for z in result['zones']['15m'] if z['kind'] == 'UNMITIGATED_ORDER_BLOCK'])

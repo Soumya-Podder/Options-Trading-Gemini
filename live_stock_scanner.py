@@ -37,7 +37,7 @@ class LiveStockScanner:
     def load_recorded(self):
         try:
             data = json.loads((self.root/'stock_scanner_last_snapshot.json').read_text(encoding='utf-8'))
-            if data.get('status') == 'LIVE' and isinstance(data.get('symbols'), dict) and data.get('observed_epoch'):
+            if data.get('status') in ('LIVE', 'LAST_RECORDED') and isinstance(data.get('symbols'), dict) and data.get('observed_epoch'):
                 return data
         except (OSError, ValueError, TypeError):
             pass
@@ -60,9 +60,11 @@ class LiveStockScanner:
             pass
 
     def closed_snapshot(self):
-        if self.last_recorded:
-            return {**self.last_recorded, 'status': 'LAST_RECORDED',
-                    'message': 'Market closed · last recorded scanner snapshot (not live)'}
+        rec = self.load_recorded() or self.last_recorded
+        if rec:
+            self.last_recorded = rec
+            return {**rec, 'status': 'LAST_RECORDED',
+                    'message': f'Market closed · last recorded scanner snapshot ({rec.get("session", "today")})'}
         return self.empty('MARKET_CLOSED', 'DATA UNAVAILABLE · no completed scanner snapshot was captured before market close; this is not a zero-match result')
 
     def snapshot(self):

@@ -13,16 +13,16 @@
       0.0
     ],
     [
-      -0.081404,
-      -0.029159,
-      0.225005,
-      0.180679,
-      -0.0416,
-      0.077086,
-      0.067853,
-      -0.16989,
-      0.106383,
-      -0.029255
+      -0.078415,
+      -0.028372,
+      0.221286,
+      0.182759,
+      -0.044373,
+      0.071886,
+      0.072926,
+      -0.162956,
+      0.109849,
+      -0.026692
     ],
     [
       0.09836,
@@ -39,7 +39,7 @@
   ],
   "bias": [
     0.1,
-    -0.339578,
+    -0.336112,
     -0.385508
   ],
   "epsilon": 0.05,
@@ -1452,6 +1452,42 @@
       "action": 1,
       "reward_basis": "NET_AFTER_MODELED_CHARGES",
       "reward": -1.2654
+    },
+    {
+      "day": "2026-11-20",
+      "state": [
+        0.969,
+        0.3146,
+        2.0,
+        0.6,
+        -0.8,
+        -1.5,
+        0.348,
+        2.0,
+        1.0,
+        0.6251
+      ],
+      "action": 1,
+      "reward_basis": "NET_AFTER_MODELED_CHARGES",
+      "reward": -1.1879
+    },
+    {
+      "day": "2026-11-20",
+      "state": [
+        0.9124,
+        0.268,
+        0.3692,
+        0.6,
+        -0.8,
+        -1.5,
+        0.94,
+        2.0,
+        1.0,
+        0.6856
+      ],
+      "action": 1,
+      "reward_basis": "NET_AFTER_MODELED_CHARGES",
+      "reward": 1.1522
     }
   ],
   "model_role": "DIAGNOSTIC_ONLY_RULES_CONTROL_TRADING",
@@ -1497,26 +1533,27 @@
       ]
     },
     "1|delta_band|MODERATE": {
-      "trades": 2,
+      "trades": 3,
       "wins": 0,
-      "net_r_sum": -2.782703,
+      "net_r_sum": -3.970555,
       "days": [
         "2026-11-19",
         "2026-11-20"
       ]
     },
     "1|iv_trend|STABLE_OR_RISING": {
-      "trades": 1,
+      "trades": 2,
       "wins": 0,
-      "net_r_sum": -1.517318,
+      "net_r_sum": -2.70517,
       "days": [
-        "2026-11-19"
+        "2026-11-19",
+        "2026-11-20"
       ]
     },
     "1|theta_load|LOW": {
-      "trades": 3,
-      "wins": 0,
-      "net_r_sum": -4.025307,
+      "trades": 5,
+      "wins": 1,
+      "net_r_sum": -4.061005,
       "days": [
         "2026-11-19",
         "2026-11-20"
@@ -1540,25 +1577,41 @@
       ]
     },
     "1|delta_band|RESPONSIVE": {
-      "trades": 1,
-      "wins": 0,
-      "net_r_sum": -1.242604,
+      "trades": 2,
+      "wins": 1,
+      "net_r_sum": -0.09045,
       "days": [
         "2026-11-20"
       ]
     },
     "1|iv_trend|FALLING": {
-      "trades": 2,
-      "wins": 0,
-      "net_r_sum": -2.507989,
+      "trades": 3,
+      "wins": 1,
+      "net_r_sum": -1.355835,
       "days": [
         "2026-11-20"
       ]
     },
     "1|regime|HIGH_IV_VEGA_MOMENTUM": {
-      "trades": 2,
+      "trades": 4,
+      "wins": 1,
+      "net_r_sum": -2.543687,
+      "days": [
+        "2026-11-20"
+      ]
+    },
+    "1|structure|BREAKOUT_HOLD": {
+      "trades": 1,
       "wins": 0,
-      "net_r_sum": -2.507989,
+      "net_r_sum": -1.187852,
+      "days": [
+        "2026-11-20"
+      ]
+    },
+    "1|structure|BREAKOUT_CONFIRMED": {
+      "trades": 1,
+      "wins": 1,
+      "net_r_sum": 1.152154,
       "days": [
         "2026-11-20"
       ]

@@ -1,0 +1,30 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python environments and generated files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Downloaded market data and runtime logs
+dhan_hist_cache/
+stock_option_daily_entries/
+*.log
+*_desk_telemetry.json
+*_desk_telemetry.*.tmp
+
+# Local editor and agent files
+.vscode/
+.idea/
+.codex/
+.codex-remote-attachments/
+.agents/
+
+stock_scanner_last_snapshot.json
+stock_scanner_last_snapshot.tmp

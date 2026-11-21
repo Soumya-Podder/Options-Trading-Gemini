@@ -8,6 +8,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from stock_option_policy import stock_reporting_exclusions
 from dashboard_data import desk_snapshot
+from order_block_engine import build_orderblock_snapshot
 
 ROOT = Path(__file__).resolve().parent
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -16,6 +17,7 @@ FILES = {'/': ('index.html', 'text/html'), '/app.js': ('app.js', 'text/javascrip
          '/desk.css': ('desk.css', 'text/css')}
 FILES['/chart-navigation.js'] = ('chart-navigation.js', 'text/javascript')
 _desk_cache = (0, {})
+_ob_cache = (0, {})
 _live_scanner = None
 
 
@@ -127,18 +129,44 @@ def snapshot():
 
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
-        global _desk_cache
+        global _desk_cache, _ob_cache
         if self.path == '/api/snapshot':
             body = json.dumps(snapshot(), allow_nan=False).encode()
             content_type = 'application/json'
+        elif self.path == '/api/stream':
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/event-stream; charset=utf-8')
+            self.send_header('Cache-Control', 'no-cache')
+            self.send_header('Connection', 'keep-alive')
+            self.send_header('Access-Control-Allow-Origin', '*')
+            self.send_header('X-Accel-Buffering', 'no')
+            self.end_headers()
+            try:
+                while True:
+                    snap_data = build_orderblock_snapshot(ROOT)
+                    msg = f"data: {json.dumps(snap_data)}\n\n".encode('utf-8')
+                    self.wfile.write(msg)
+                    self.wfile.flush()
+                    time.sleep(1.0)
+            except (BrokenPipeError, ConnectionResetError, OSError):
+                return
+            return
+        elif self.path == '/api/orderblock':
+            if time.monotonic() - _ob_cache[0] > 1:
+                _ob_cache = (time.monotonic(), build_orderblock_snapshot(ROOT))
+            body = json.dumps(_ob_cache[1], allow_nan=False).encode()
+            content_type = 'application/json'
         elif self.path == '/api/desk':
-            if time.monotonic() - _desk_cache[0] > 3:
+            if time.monotonic() - _desk_cache[0] > 1:
                 _desk_cache = (time.monotonic(), desk_snapshot(ROOT))
+            if time.monotonic() - _ob_cache[0] > 1:
+                _ob_cache = (time.monotonic(), build_orderblock_snapshot(ROOT))
             document = {**_desk_cache[1], 'engines': dict(_desk_cache[1].get('engines', {}))}
+            document['orderblock'] = _ob_cache[1]
             live = _live_scanner.snapshot() if _live_scanner else {'status': 'ERROR', 'message': 'Live scanner is unavailable', 'symbols': {}}
             document['live_scanner'] = live
             document['engines']['Stocks'] = live['symbols']
-            document['scanner_basis'] = 'Live Dhan quotes every 3 seconds; previous-session volume and completed 15-minute EMA(10). No log-based matches.'
+            document['scanner_basis'] = 'Live Dhan quotes every 1 second; previous-session volume and completed 15-minute EMA(10). No log-based matches.'
             body = json.dumps(document, allow_nan=False).encode()
             content_type = 'application/json'
         elif self.path in FILES:

@@ -1,0 +1,1194 @@
+{
+  "version": "8.0-high-yield",
+  "updated_at": "2026-11-19 17:00:12",
+  "commodities": {
+    "SILVERM": {
+      "trades": 601,
+      "wins": 243,
+      "losses": 358,
+      "net_pnl": 204123.15,
+      "ema_r": 0.063,
+      "ema_mfe_r": 1.583,
+      "consec_sl": 1,
+      "last_r": -1.42
+    },
+    "GOLDM": {
+      "trades": 572,
+      "wins": 257,
+      "losses": 315,
+      "net_pnl": 192109.7,
+      "ema_r": 0.236,
+      "ema_mfe_r": 1.654,
+      "consec_sl": 1,
+      "last_r": -1.53
+    },
+    "CRUDEOILM": {
+      "trades": 90,
+      "wins": 46,
+      "losses": 44,
+      "net_pnl": -3234.5,
+      "ema_r": -0.181,
+      "ema_mfe_r": 1.165,
+      "consec_sl": 0
+    },
+    "NATGASMINI": {
+      "trades": 35,
+      "wins": 19,
+      "losses": 16,
+      "net_pnl": 562.5,
+      "ema_r": -0.282,
+      "ema_mfe_r": 0.906,
+      "consec_sl": 0
+    }
+  },
+  "playbooks": {
+    "SILVERM:MCX_BREAKOUT_CONFIRM": {
+      "trades": 210,
+      "wins": 84,
+      "ema_r": -0.008,
+      "net_pnl": 112117.0
+    },
+    "SILVERM:MCX_TREND_PULLBACK": {
+      "trades": 391,
+      "wins": 159,
+      "ema_r": 0.128,
+      "net_pnl": 92006.15
+    },
+    "GOLDM:MCX_BREAKOUT_CONFIRM": {
+      "trades": 25,
+      "wins": 8,
+      "ema_r": 0.884,
+      "net_pnl": 1944.4
+    },
+    "GOLDM:MCX_TREND_PULLBACK": {
+      "trades": 547,
+      "wins": 249,
+      "ema_r": 0.236,
+      "net_pnl": 190165.3
+    },
+    "CRUDEOILM:MCX_BREAKOUT_CONFIRM": {
+      "trades": 90,
+      "wins": 46,
+      "ema_r": -0.181,
+      "net_pnl": -3234.5
+    },
+    "CRUDEOILM:MCX_TREND_PULLBACK": {
+      "trades": 0,
+      "wins": 0,
+      "ema_r": 0.15,
+      "net_pnl": 0.0
+    },
+    "NATGASMINI:MCX_BREAKOUT_CONFIRM": {
+      "trades": 35,
+      "wins": 19,
+      "ema_r": -0.282,
+      "net_pnl": 562.5
+    },
+    "NATGASMINI:MCX_TREND_PULLBACK": {
+      "trades": 0,
+      "wins": 0,
+      "ema_r": 0.1,
+      "net_pnl": 0.0
+    }
+  },
+  "last_exit_research": {
+    "playbooks": {
+      "GOLDM:MCX_TREND_PULLBACK": {
+        "samples": 20,
+        "win_rate": 0.5,
+        "payoff_ratio": 1.8454258675078863,
+        "baseline_mean_net_r": 0.536,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": -0.027,
+          "SWING_2_2R": 0.135,
+          "RUNNER_3_8R": 0.408
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 8,
+          "SWING_2_2R": 6,
+          "RUNNER_3_8R": 2
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "SILVERM:MCX_TREND_PULLBACK": {
+        "samples": 16,
+        "win_rate": 0.5625,
+        "payoff_ratio": 2.906976744186046,
+        "baseline_mean_net_r": 1.545,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": 0.103,
+          "SWING_2_2R": 0.389,
+          "RUNNER_3_8R": 0.874
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 7,
+          "SWING_2_2R": 6,
+          "RUNNER_3_8R": 5
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "SILVERM:MCX_BREAKOUT_CONFIRM": {
+        "samples": 3,
+        "win_rate": 0.3333333333333333,
+        "payoff_ratio": 3.13953488372093,
+        "baseline_mean_net_r": 0.49,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": -0.357,
+          "SWING_2_2R": -0.126,
+          "RUNNER_3_8R": 0.411
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 1,
+          "SWING_2_2R": 1,
+          "RUNNER_3_8R": 1
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      }
+    },
+    "contexts": {
+      "GOLDM:MCX_TREND_PULLBACK:REGIME_STRONG_TREND:0:REGULAR": {
+        "samples": 2,
+        "win_rate": 1.0,
+        "payoff_ratio": 0.0,
+        "baseline_mean_net_r": 1.915,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": 1.5,
+          "SWING_2_2R": 1.615,
+          "RUNNER_3_8R": 1.915
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 2,
+          "SWING_2_2R": 1,
+          "RUNNER_3_8R": 0
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "SILVERM:MCX_TREND_PULLBACK:REGIME_STRONG_TREND:0:US_COMEX_OPEN_WINDOW": {
+        "samples": 4,
+        "win_rate": 0.5,
+        "payoff_ratio": 3.7734375,
+        "baseline_mean_net_r": 1.775,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": 0.114,
+          "SWING_2_2R": 0.461,
+          "RUNNER_3_8R": 1.267
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 2,
+          "SWING_2_2R": 2,
+          "RUNNER_3_8R": 2
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "SILVERM:MCX_TREND_PULLBACK:REGIME_STRONG_TREND:1:US_COMEX_OPEN_WINDOW": {
+        "samples": 3,
+        "win_rate": 1.0,
+        "payoff_ratio": 0.0,
+        "baseline_mean_net_r": 4.673,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": 1.508,
+          "SWING_2_2R": 2.109,
+          "RUNNER_3_8R": 3.183
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 3,
+          "SWING_2_2R": 2,
+          "RUNNER_3_8R": 2
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "GOLDM:MCX_TREND_PULLBACK:REGIME_STRONG_TREND:2:REGULAR": {
+        "samples": 2,
+        "win_rate": 0.5,
+        "payoff_ratio": 0.7874015748031495,
+        "baseline_mean_net_r": -0.135,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": 0.115,
+          "SWING_2_2R": -0.135,
+          "RUNNER_3_8R": -0.135
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 1,
+          "SWING_2_2R": 0,
+          "RUNNER_3_8R": 0
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "GOLDM:MCX_TREND_PULLBACK:REGIME_STRONG_TREND:2:US_COMEX_OPEN_WINDOW": {
+        "samples": 3,
+        "win_rate": 0.0,
+        "payoff_ratio": 0.0,
+        "baseline_mean_net_r": -1.28,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": -1.28,
+          "SWING_2_2R": -1.28,
+          "RUNNER_3_8R": -1.28
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 0,
+          "SWING_2_2R": 0,
+          "RUNNER_3_8R": 0
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "GOLDM:MCX_TREND_PULLBACK:REGIME_STRONG_TREND:3:US_COMEX_OPEN_WINDOW": {
+        "samples": 5,
+        "win_rate": 0.4,
+        "payoff_ratio": 3.031578947368421,
+        "baseline_mean_net_r": 0.776,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": -0.16,
+          "SWING_2_2R": 0.12,
+          "RUNNER_3_8R": 0.554
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 2,
+          "SWING_2_2R": 2,
+          "RUNNER_3_8R": 1
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "SILVERM:MCX_TREND_PULLBACK:REGIME_STRONG_TREND:4:US_COMEX_OPEN_WINDOW": {
+        "samples": 3,
+        "win_rate": 0.6666666666666666,
+        "payoff_ratio": 3.1472868217054266,
+        "baseline_mean_net_r": 2.277,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": 0.096,
+          "SWING_2_2R": 0.328,
+          "RUNNER_3_8R": 0.865
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 1,
+          "SWING_2_2R": 1,
+          "RUNNER_3_8R": 1
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "GOLDM:MCX_TREND_PULLBACK:REGIME_STRONG_TREND:0:US_COMEX_OPEN_WINDOW": {
+        "samples": 1,
+        "win_rate": 0.0,
+        "payoff_ratio": 0.0,
+        "baseline_mean_net_r": -1.3,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": -1.3,
+          "SWING_2_2R": -1.3,
+          "RUNNER_3_8R": -1.3
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 0,
+          "SWING_2_2R": 0,
+          "RUNNER_3_8R": 0
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "SILVERM:MCX_BREAKOUT_CONFIRM:REGIME_VOL_EXPANSION:1:US_COMEX_OPEN_WINDOW": {
+        "samples": 1,
+        "win_rate": 1.0,
+        "payoff_ratio": 0.0,
+        "baseline_mean_net_r": 4.05,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": 1.508,
+          "SWING_2_2R": 2.203,
+          "RUNNER_3_8R": 3.814
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 1,
+          "SWING_2_2R": 1,
+          "RUNNER_3_8R": 1
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "GOLDM:MCX_TREND_PULLBACK:REGIME_STRONG_TREND:1:US_COMEX_OPEN_WINDOW": {
+        "samples": 3,
+        "win_rate": 0.6666666666666666,
+        "payoff_ratio": 3.325,
+        "baseline_mean_net_r": 2.26,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": 0.6,
+          "SWING_2_2R": 1.067,
+          "RUNNER_3_8R": 1.777
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 2,
+          "SWING_2_2R": 2,
+          "RUNNER_3_8R": 1
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "SILVERM:MCX_TREND_PULLBACK:REGIME_STRONG_TREND:2:US_COMEX_OPEN_WINDOW": {
+        "samples": 1,
+        "win_rate": 1.0,
+        "payoff_ratio": 0.0,
+        "baseline_mean_net_r": 0.05,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": 0.05,
+          "SWING_2_2R": 0.05,
+          "RUNNER_3_8R": 0.05
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 0,
+          "SWING_2_2R": 0,
+          "RUNNER_3_8R": 0
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "SILVERM:MCX_TREND_PULLBACK:REGIME_STRONG_TREND:3:REGULAR": {
+        "samples": 2,
+        "win_rate": 0.0,
+        "payoff_ratio": 0.0,
+        "baseline_mean_net_r": -1.29,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": -1.29,
+          "SWING_2_2R": -1.29,
+          "RUNNER_3_8R": -1.29
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 0,
+          "SWING_2_2R": 0,
+          "RUNNER_3_8R": 0
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "SILVERM:MCX_TREND_PULLBACK:REGIME_STRONG_TREND:3:US_COMEX_OPEN_WINDOW": {
+        "samples": 1,
+        "win_rate": 0.0,
+        "payoff_ratio": 0.0,
+        "baseline_mean_net_r": -1.31,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": -1.31,
+          "SWING_2_2R": -1.31,
+          "RUNNER_3_8R": -1.31
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 0,
+          "SWING_2_2R": 0,
+          "RUNNER_3_8R": 0
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "SILVERM:MCX_TREND_PULLBACK:REGIME_STRONG_TREND:4:REGULAR": {
+        "samples": 1,
+        "win_rate": 1.0,
+        "payoff_ratio": 0.0,
+        "baseline_mean_net_r": 1.9,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": 1.508,
+          "SWING_2_2R": 2.203,
+          "RUNNER_3_8R": 1.9
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 1,
+          "SWING_2_2R": 1,
+          "RUNNER_3_8R": 0
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "GOLDM:MCX_TREND_PULLBACK:REGIME_STRONG_TREND:4:US_COMEX_OPEN_WINDOW": {
+        "samples": 2,
+        "win_rate": 0.5,
+        "payoff_ratio": 2.1811023622047245,
+        "baseline_mean_net_r": 0.75,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": 0.115,
+          "SWING_2_2R": 0.465,
+          "RUNNER_3_8R": 0.75
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 1,
+          "SWING_2_2R": 1,
+          "RUNNER_3_8R": 0
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "SILVERM:MCX_BREAKOUT_CONFIRM:REGIME_STRONG_TREND:0:REGULAR": {
+        "samples": 1,
+        "win_rate": 0.0,
+        "payoff_ratio": 0.0,
+        "baseline_mean_net_r": -1.29,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": -1.29,
+          "SWING_2_2R": -1.29,
+          "RUNNER_3_8R": -1.29
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 0,
+          "SWING_2_2R": 0,
+          "RUNNER_3_8R": 0
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "SILVERM:MCX_BREAKOUT_CONFIRM:REGIME_VOL_EXPANSION:1:AUTONOMOUS_VOL_SHOCK_DETECTED": {
+        "samples": 1,
+        "win_rate": 0.0,
+        "payoff_ratio": 0.0,
+        "baseline_mean_net_r": -1.29,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": -1.29,
+          "SWING_2_2R": -1.29,
+          "RUNNER_3_8R": -1.29
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 0,
+          "SWING_2_2R": 0,
+          "RUNNER_3_8R": 0
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "SILVERM:MCX_TREND_PULLBACK:REGIME_STRONG_TREND:3:AUTONOMOUS_VOL_SHOCK_DETECTED": {
+        "samples": 1,
+        "win_rate": 0.0,
+        "payoff_ratio": 0.0,
+        "baseline_mean_net_r": -1.29,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": -1.29,
+          "SWING_2_2R": -1.29,
+          "RUNNER_3_8R": -1.29
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 0,
+          "SWING_2_2R": 0,
+          "RUNNER_3_8R": 0
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "GOLDM:MCX_TREND_PULLBACK:REGIME_STRONG_TREND:2:AUTONOMOUS_VOL_SHOCK_DETECTED": {
+        "samples": 2,
+        "win_rate": 1.0,
+        "payoff_ratio": 0.0,
+        "baseline_mean_net_r": 0.07,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": 0.07,
+          "SWING_2_2R": 0.07,
+          "RUNNER_3_8R": 0.07
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 0,
+          "SWING_2_2R": 0,
+          "RUNNER_3_8R": 0
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      }
+    },
+    "top_playbooks": [
+      "SILVERM:MCX_TREND_PULLBACK",
+      "GOLDM:MCX_TREND_PULLBACK",
+      "SILVERM:MCX_BREAKOUT_CONFIRM"
+    ],
+    "version": "10.0",
+    "date": "2026-11-16",
+    "span_days": 30,
+    "symbols": [
+      "GOLDM",
+      "SILVERM"
+    ],
+    "complete_for_deployment": true,
+    "method": "Modeled discovery with a rolling 30-day shortlist; only earlier completed dates inform entries"
+  },
+  "exit_calibration": {
+    "playbooks": {
+      "GOLDM:MCX_TREND_PULLBACK": {
+        "samples": 21,
+        "win_rate": 0.5238095238095238,
+        "payoff_ratio": 2.0145113102859584,
+        "baseline_mean_net_r": 0.74,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": 0.041,
+          "SWING_2_2R": 0.271,
+          "RUNNER_3_8R": 0.606
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 9,
+          "SWING_2_2R": 7,
+          "RUNNER_3_8R": 3
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "SILVERM:MCX_TREND_PULLBACK": {
+        "samples": 12,
+        "win_rate": 0.5,
+        "payoff_ratio": 1.6735751295336785,
+        "baseline_mean_net_r": 0.433,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": -0.131,
+          "SWING_2_2R": 0.101,
+          "RUNNER_3_8R": 0.394
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 4,
+          "SWING_2_2R": 4,
+          "RUNNER_3_8R": 2
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "SILVERM:MCX_BREAKOUT_CONFIRM": {
+        "samples": 2,
+        "win_rate": 0.0,
+        "payoff_ratio": 0.0,
+        "baseline_mean_net_r": -1.27,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": -1.27,
+          "SWING_2_2R": -1.27,
+          "RUNNER_3_8R": -1.27
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 0,
+          "SWING_2_2R": 0,
+          "RUNNER_3_8R": 0
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      }
+    },
+    "contexts": {
+      "GOLDM:MCX_TREND_PULLBACK:REGIME_STRONG_TREND:2:REGULAR": {
+        "samples": 2,
+        "win_rate": 0.5,
+        "payoff_ratio": 0.7874015748031495,
+        "baseline_mean_net_r": -0.135,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": 0.115,
+          "SWING_2_2R": -0.135,
+          "RUNNER_3_8R": -0.135
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 1,
+          "SWING_2_2R": 0,
+          "RUNNER_3_8R": 0
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "GOLDM:MCX_TREND_PULLBACK:REGIME_STRONG_TREND:2:US_COMEX_OPEN_WINDOW": {
+        "samples": 4,
+        "win_rate": 0.5,
+        "payoff_ratio": 2.354330708661417,
+        "baseline_mean_net_r": 0.86,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": 0.115,
+          "SWING_2_2R": 0.398,
+          "RUNNER_3_8R": 0.797
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 2,
+          "SWING_2_2R": 1,
+          "RUNNER_3_8R": 1
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "GOLDM:MCX_TREND_PULLBACK:REGIME_STRONG_TREND:3:US_COMEX_OPEN_WINDOW": {
+        "samples": 5,
+        "win_rate": 0.4,
+        "payoff_ratio": 3.031578947368421,
+        "baseline_mean_net_r": 0.776,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": -0.16,
+          "SWING_2_2R": 0.12,
+          "RUNNER_3_8R": 0.554
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 2,
+          "SWING_2_2R": 2,
+          "RUNNER_3_8R": 1
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "SILVERM:MCX_TREND_PULLBACK:REGIME_STRONG_TREND:0:US_COMEX_OPEN_WINDOW": {
+        "samples": 3,
+        "win_rate": 0.3333333333333333,
+        "payoff_ratio": 3.1889763779527556,
+        "baseline_mean_net_r": 0.503,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": -0.344,
+          "SWING_2_2R": -0.112,
+          "RUNNER_3_8R": 0.425
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 1,
+          "SWING_2_2R": 1,
+          "RUNNER_3_8R": 1
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "GOLDM:MCX_TREND_PULLBACK:REGIME_STRONG_TREND:0:US_COMEX_OPEN_WINDOW": {
+        "samples": 3,
+        "win_rate": 0.3333333333333333,
+        "payoff_ratio": 2.1307692307692307,
+        "baseline_mean_net_r": 0.057,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": -0.367,
+          "SWING_2_2R": -0.133,
+          "RUNNER_3_8R": 0.057
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 1,
+          "SWING_2_2R": 1,
+          "RUNNER_3_8R": 0
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "GOLDM:MCX_TREND_PULLBACK:REGIME_STRONG_TREND:1:US_COMEX_OPEN_WINDOW": {
+        "samples": 3,
+        "win_rate": 0.6666666666666666,
+        "payoff_ratio": 3.0692307692307694,
+        "baseline_mean_net_r": 2.227,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": 0.567,
+          "SWING_2_2R": 1.033,
+          "RUNNER_3_8R": 1.743
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 2,
+          "SWING_2_2R": 2,
+          "RUNNER_3_8R": 1
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "SILVERM:MCX_TREND_PULLBACK:REGIME_STRONG_TREND:1:US_COMEX_OPEN_WINDOW": {
+        "samples": 2,
+        "win_rate": 0.5,
+        "payoff_ratio": 3.091603053435114,
+        "baseline_mean_net_r": 1.37,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": 0.099,
+          "SWING_2_2R": 0.446,
+          "RUNNER_3_8R": 1.252
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 1,
+          "SWING_2_2R": 1,
+          "RUNNER_3_8R": 1
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "SILVERM:MCX_TREND_PULLBACK:REGIME_STRONG_TREND:2:US_COMEX_OPEN_WINDOW": {
+        "samples": 1,
+        "win_rate": 1.0,
+        "payoff_ratio": 0.0,
+        "baseline_mean_net_r": 0.05,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": 0.05,
+          "SWING_2_2R": 0.05,
+          "RUNNER_3_8R": 0.05
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 0,
+          "SWING_2_2R": 0,
+          "RUNNER_3_8R": 0
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "SILVERM:MCX_TREND_PULLBACK:REGIME_STRONG_TREND:3:REGULAR": {
+        "samples": 2,
+        "win_rate": 0.0,
+        "payoff_ratio": 0.0,
+        "baseline_mean_net_r": -1.29,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": -1.29,
+          "SWING_2_2R": -1.29,
+          "RUNNER_3_8R": -1.29
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 0,
+          "SWING_2_2R": 0,
+          "RUNNER_3_8R": 0
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "SILVERM:MCX_TREND_PULLBACK:REGIME_STRONG_TREND:4:REGULAR": {
+        "samples": 1,
+        "win_rate": 1.0,
+        "payoff_ratio": 0.0,
+        "baseline_mean_net_r": 1.9,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": 1.508,
+          "SWING_2_2R": 2.203,
+          "RUNNER_3_8R": 1.9
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 1,
+          "SWING_2_2R": 1,
+          "RUNNER_3_8R": 0
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "GOLDM:MCX_TREND_PULLBACK:REGIME_STRONG_TREND:4:US_COMEX_OPEN_WINDOW": {
+        "samples": 2,
+        "win_rate": 0.5,
+        "payoff_ratio": 2.1811023622047245,
+        "baseline_mean_net_r": 0.75,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": 0.115,
+          "SWING_2_2R": 0.465,
+          "RUNNER_3_8R": 0.75
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 1,
+          "SWING_2_2R": 1,
+          "RUNNER_3_8R": 0
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "SILVERM:MCX_TREND_PULLBACK:REGIME_STRONG_TREND:4:US_COMEX_OPEN_WINDOW": {
+        "samples": 2,
+        "win_rate": 0.5,
+        "payoff_ratio": 0.054263565891472874,
+        "baseline_mean_net_r": -0.61,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": -0.61,
+          "SWING_2_2R": -0.61,
+          "RUNNER_3_8R": -0.61
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 0,
+          "SWING_2_2R": 0,
+          "RUNNER_3_8R": 0
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "SILVERM:MCX_BREAKOUT_CONFIRM:REGIME_STRONG_TREND:3:AUTONOMOUS_VOL_SHOCK_DETECTED": {
+        "samples": 1,
+        "win_rate": 0.0,
+        "payoff_ratio": 0.0,
+        "baseline_mean_net_r": -1.29,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": -1.29,
+          "SWING_2_2R": -1.29,
+          "RUNNER_3_8R": -1.29
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 0,
+          "SWING_2_2R": 0,
+          "RUNNER_3_8R": 0
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "GOLDM:MCX_TREND_PULLBACK:REGIME_STRONG_TREND:2:AUTONOMOUS_VOL_SHOCK_DETECTED": {
+        "samples": 2,
+        "win_rate": 1.0,
+        "payoff_ratio": 0.0,
+        "baseline_mean_net_r": 0.07,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": 0.07,
+          "SWING_2_2R": 0.07,
+          "RUNNER_3_8R": 0.07
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 0,
+          "SWING_2_2R": 0,
+          "RUNNER_3_8R": 0
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "SILVERM:MCX_BREAKOUT_CONFIRM:REGIME_STRONG_TREND:0:REGULAR": {
+        "samples": 1,
+        "win_rate": 0.0,
+        "payoff_ratio": 0.0,
+        "baseline_mean_net_r": -1.25,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": -1.25,
+          "SWING_2_2R": -1.25,
+          "RUNNER_3_8R": -1.25
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 0,
+          "SWING_2_2R": 0,
+          "RUNNER_3_8R": 0
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      },
+      "SILVERM:MCX_TREND_PULLBACK:REGIME_STRONG_TREND:1:AUTONOMOUS_VOL_SHOCK_DETECTED": {
+        "samples": 1,
+        "win_rate": 1.0,
+        "payoff_ratio": 0.0,
+        "baseline_mean_net_r": 2.8,
+        "policy_mean_net_r": {
+          "SCALP_1_5R": 1.508,
+          "SWING_2_2R": 2.203,
+          "RUNNER_3_8R": 2.8
+        },
+        "policy_hits": {
+          "SCALP_1_5R": 1,
+          "SWING_2_2R": 1,
+          "RUNNER_3_8R": 0
+        },
+        "optimal_exit_policy": "ADAPTIVE_RUNNER"
+      }
+    },
+    "top_playbooks": [
+      "GOLDM:MCX_TREND_PULLBACK",
+      "SILVERM:MCX_TREND_PULLBACK"
+    ],
+    "version": "10.0",
+    "date": "2026-11-19",
+    "span_days": 30,
+    "symbols": [
+      "GOLDM",
+      "SILVERM"
+    ],
+    "complete_for_deployment": true,
+    "method": "Modeled discovery with a rolling 30-day shortlist; only earlier completed dates inform entries"
+  },
+  "portfolio_consec_sl": 1,
+  "trade_journal_episodes": [
+    {
+      "regime": "REGIME_STRONG_TREND",
+      "weekday": 1,
+      "macro": "AUTONOMOUS_VOL_SHOCK_DETECTED",
+      "features": [
+        0.6,
+        0.47490000000000004,
+        0.8779999999999999,
+        0.6233333333333334,
+        -0.9983472376467868,
+        -0.39461330465410555,
+        0.16666666666666666,
+        0.6904761904761904
+      ],
+      "symbol": "GOLDM",
+      "setup": "MCX_TREND_PULLBACK_PE",
+      "closed_at": "2026-11-10T21:50:58.921962+05:30",
+      "net_r": 1.85
+    },
+    {
+      "regime": "REGIME_STRONG_TREND",
+      "weekday": 1,
+      "macro": "AUTONOMOUS_VOL_SHOCK_DETECTED",
+      "features": [
+        0.8586,
+        0.36869999999999997,
+        0.51,
+        0.5599999999999999,
+        0.9939147508994259,
+        0.04010465668956544,
+        0.16666666666666666,
+        0.7023809523809526
+      ],
+      "symbol": "CRUDEOILM",
+      "setup": "MCX_BREAKOUT_CONFIRM_CE",
+      "closed_at": "2026-11-10T22:04:56.048216+05:30",
+      "net_r": -1.23
+    },
+    {
+      "regime": "REGIME_STRONG_TREND",
+      "weekday": 1,
+      "macro": null,
+      "features": [
+        0.8937999999999999,
+        0.3845,
+        0.348,
+        0.3333333333333333,
+        -0.91685575028051,
+        -0.36633789820982254,
+        0.16666666666666666,
+        0.726190476190476
+      ],
+      "symbol": "GOLDM",
+      "setup": "MCX_TREND_PULLBACK_PE",
+      "closed_at": "2026-11-10T22:05:28.735038+05:30",
+      "net_r": -1.2
+    },
+    {
+      "regime": "REGIME_STRONG_TREND",
+      "weekday": 2,
+      "macro": null,
+      "features": [
+        0.479,
+        0.4682,
+        0.45,
+        0.37999999999999995,
+        -0.9989105921937538,
+        0.46378365182781994,
+        0.3333333333333333,
+        0.03571428571428571
+      ],
+      "symbol": "SILVERM",
+      "setup": "MCX_TREND_PULLBACK_PE",
+      "closed_at": "2026-11-11T17:16:15.044350+05:30",
+      "net_r": -1.54
+    },
+    {
+      "regime": "REGIME_STRONG_TREND",
+      "weekday": 2,
+      "macro": null,
+      "features": [
+        0.6708,
+        0.43439999999999995,
+        0.356,
+        0.42333333333333334,
+        0.9817751038645531,
+        0.22217141343220156,
+        0.3333333333333333,
+        0.07857142857142867
+      ],
+      "symbol": "NATGASMINI",
+      "setup": "MCX_BREAKOUT_CONFIRM_CE",
+      "closed_at": "2026-11-11T17:45:21.918720+05:30",
+      "net_r": -1.2
+    },
+    {
+      "regime": "REGIME_STRONG_TREND",
+      "weekday": 2,
+      "macro": "US_EIA_CRUDE_INVENTORY_WINDOW",
+      "features": [
+        0.7824,
+        0.3435,
+        0.93,
+        0.41,
+        0.9972015383473503,
+        0.22079482242803866,
+        0.3333333333333333,
+        0.5547619047619047
+      ],
+      "symbol": "CRUDEOILM",
+      "setup": "MCX_BREAKOUT_CONFIRM_CE",
+      "closed_at": "2026-11-11T21:29:57.293020+05:30",
+      "net_r": -1.32
+    },
+    {
+      "regime": "REGIME_STRONG_TREND",
+      "weekday": 3,
+      "macro": null,
+      "features": [
+        0.7456,
+        0.3998,
+        0.132,
+        0.3233333333333333,
+        -0.9254754689319324,
+        0.02715959535536316,
+        0.5,
+        0.050000000000000204
+      ],
+      "symbol": "SILVERM",
+      "setup": "MCX_TREND_PULLBACK_PE",
+      "closed_at": "2026-11-12T17:25:02.551520+05:30",
+      "net_r": 1.74
+    },
+    {
+      "regime": "REGIME_STRONG_TREND",
+      "weekday": 3,
+      "macro": "US_COMEX_OPEN_WINDOW",
+      "features": [
+        0.5628,
+        0.49340000000000006,
+        0.174,
+        0.24333333333333332,
+        -0.8905495310584326,
+        -0.17328951783966376,
+        0.5,
+        0.16904761904761909
+      ],
+      "symbol": "GOLDM",
+      "setup": "MCX_TREND_PULLBACK_PE",
+      "closed_at": "2026-11-12T18:13:02.745343+05:30",
+      "net_r": -1.5
+    },
+    {
+      "regime": "REGIME_STRONG_TREND",
+      "weekday": 3,
+      "macro": "NYMEX_PIT_OPEN_SURGE",
+      "features": [
+        0.4706,
+        0.44659999999999994,
+        1.0,
+        1.0,
+        0.999829675624351,
+        0.06138007137757049,
+        0.5,
+        0.23333333333333325
+      ],
+      "symbol": "CRUDEOILM",
+      "setup": "MCX_BREAKOUT_CONFIRM_CE",
+      "closed_at": "2026-11-12T18:38:43.512430+05:30",
+      "net_r": 0.97
+    },
+    {
+      "regime": "REGIME_STRONG_TREND",
+      "weekday": 3,
+      "macro": "NYMEX_PIT_OPEN_SURGE",
+      "features": [
+        0.5678,
+        0.3957,
+        0.454,
+        0.6033333333333334,
+        0.9957200180985385,
+        0.04782357902460998,
+        0.5,
+        0.3785714285714284
+      ],
+      "symbol": "NATGASMINI",
+      "setup": "MCX_BREAKOUT_CONFIRM_CE",
+      "closed_at": "2026-11-12T19:41:53.079281+05:30",
+      "net_r": -1.32
+    },
+    {
+      "regime": "REGIME_STRONG_TREND",
+      "weekday": 4,
+      "macro": "US_COMEX_OPEN_WINDOW",
+      "features": [
+        0.6428,
+        0.4532,
+        1.0,
+        0.6633333333333333,
+        -0.9996659454601413,
+        0.09851506279684223,
+        0.6666666666666666,
+        0.26190476190476175
+      ],
+      "symbol": "GOLDM",
+      "setup": "MCX_BREAKOUT_CONFIRM_PE",
+      "closed_at": "2026-11-13T18:51:17.341713+05:30",
+      "net_r": 2.0
+    },
+    {
+      "regime": "REGIME_STRONG_TREND",
+      "weekday": 4,
+      "macro": "US_COMEX_OPEN_WINDOW",
+      "features": [
+        0.6058,
+        0.45530000000000004,
+        1.0,
+        1.0,
+        0.9998412480340334,
+        -0.11343743911617649,
+        0.6666666666666666,
+        0.29761904761904745
+      ],
+      "symbol": "SILVERM",
+      "setup": "MCX_BREAKOUT_CONFIRM_CE",
+      "closed_at": "2026-11-13T19:05:10.475705+05:30",
+      "net_r": -1.45
+    },
+    {
+      "regime": "REGIME_STRONG_TREND",
+      "weekday": 4,
+      "macro": "NYMEX_PIT_OPEN_SURGE",
+      "features": [
+        0.5082,
+        0.4057,
+        1.0,
+        0.7433333333333333,
+        0.9996622305780029,
+        0.36367842764762187,
+        0.6666666666666666,
+        0.33333333333333315
+      ],
+      "symbol": "CRUDEOILM",
+      "setup": "MCX_BREAKOUT_CONFIRM_CE",
+      "closed_at": "2026-11-13T19:24:47.491045+05:30",
+      "net_r": -1.38
+    },
+    {
+      "regime": "REGIME_STRONG_TREND",
+      "weekday": 0,
+      "macro": null,
+      "features": [
+        0.5306000000000001,
+        0.5197999999999999,
+        0.438,
+        0.27,
+        -0.9904917520679789,
+        -0.7415278344502813,
+        0.0,
+        0.09523809523809541
+      ],
+      "symbol": "SILVERM",
+      "setup": "MCX_TREND_PULLBACK_PE",
+      "closed_at": "2026-11-16T17:49:21.660276+05:30",
+      "net_r": -0.24
+    },
+    {
+      "regime": "REGIME_STRONG_TREND",
+      "weekday": 0,
+      "macro": null,
+      "features": [
+        0.5686,
+        0.48840000000000006,
+        0.29,
+        0.39999999999999997,
+        -0.999999999954012,
+        -0.13731726049872395,
+        0.0,
+        0.5595238095238096
+      ],
+      "symbol": "GOLDM",
+      "setup": "MCX_TREND_PULLBACK_PE",
+      "closed_at": "2026-11-16T20:58:58.674209+05:30",
+      "net_r": -1.47
+    },
+    {
+      "regime": "REGIME_STRONG_TREND",
+      "weekday": 1,
+      "macro": "AUTONOMOUS_VOL_SHOCK_DETECTED",
+      "features": [
+        0.6462,
+        0.45130000000000003,
+        0.6759999999999999,
+        0.5133333333333333,
+        0.9504106814787077,
+        0.023561456223271316,
+        0.16666666666666666,
+        0.03571428571428571
+      ],
+      "symbol": "SILVERM",
+      "setup": "MCX_TREND_PULLBACK_CE",
+      "closed_at": "2026-11-17T17:16:12.725656+05:30",
+      "net_r": 1.81
+    },
+    {
+      "regime": "REGIME_STRONG_TREND",
+      "weekday": 1,
+      "macro": "US_COMEX_OPEN_WINDOW",
+      "features": [
+        0.8268000000000001,
+        0.5154,
+        0.562,
+        0.6633333333333333,
+        0.9996710764713621,
+        0.13315996550765663,
+        0.16666666666666666,
+        0.17857142857142858
+      ],
+      "symbol": "SILVERM",
+      "setup": "MCX_TREND_PULLBACK_CE",
+      "closed_at": "2026-11-17T18:16:32.096376+05:30",
+      "net_r": -1.42
+    },
+    {
+      "regime": "REGIME_STRONG_TREND",
+      "weekday": 2,
+      "macro": "US_COMEX_OPEN_WINDOW",
+      "features": [
+        0.5042,
+        0.4446,
+        1.0,
+        0.8233333333333334,
+        -0.9997752506520837,
+        -0.2640980485259609,
+        0.3333333333333333,
+        0.16904761904761909
+      ],
+      "symbol": "GOLDM",
+      "setup": "MCX_TREND_PULLBACK_PE",
+      "closed_at": "2026-11-18T18:12:25.572164+05:30",
+      "net_r": 1.82
+    },
+    {
+      "regime": "REGIME_STRONG_TREND",
+      "weekday": 2,
+      "macro": "US_COMEX_OPEN_WINDOW",
+      "features": [
+        0.7490000000000001,
+        0.4211,
+        0.27999999999999997,
+        0.32,
+        0.9475572150441046,
+        0.1977559015379202,
+        0.3333333333333333,
+        0.32142857142857145
+      ],
+      "symbol": "GOLDM",
+      "setup": "MCX_TREND_PULLBACK_CE",
+      "closed_at": "2026-11-18T19:15:48.042146+05:30",
+      "net_r": -1.53
+    }
+  ]
+}

@@ -42,6 +42,18 @@ class EntryQualityTests(unittest.TestCase):
                          ({**node, "top_ask_price": float("nan")}, 105)):
             self.assertIsNotNone(index.index_entry_quote_block_reason(bad, now))
 
+    def test_wider_nifty_stop_fits_shared_review_and_daily_caps(self):
+        from dhan_gemini_options_bot import candidate_context
+
+        for premium, expected in ((100, 682), (150, 747)):
+            result = candidate_context(
+                {"index": "NIFTY", "atm_ce_ltp": premium, "atm_ce_strike": 25500}, "BUY_CE")
+            self.assertEqual(result["one_lot_net_risk_rs"], expected)
+            self.assertEqual(result["max_allowed_risk_per_lot_rs"], 780)
+            self.assertIsNone(index.nifty_daily_entry_risk_reason(
+                {}, "2026-11-20", premium, premium - result["stop_points"], 1, 65))
+        self.assertEqual(index.NIFTY_DAILY_LOSS_LIMIT_RS, 850)
+
     def test_nifty_daily_budget_rejects_second_trade_stop(self):
         day = "2026-11-20"
         ledger = {"trades": [{"index": "NIFTY", "exit_timestamp": day + " 09:47:48", "net_pnl": -630}]}
@@ -49,6 +61,24 @@ class EntryQualityTests(unittest.TestCase):
         self.assertIn("planned stop", index.nifty_daily_entry_risk_reason(ledger, day, 96.50, 90.50, 1, 65))
         ledger["trades"][0]["net_pnl"] = -850
         self.assertIn("limit", index.nifty_daily_entry_risk_reason(ledger, day, 96.50, 90.50, 1, 65))
+
+    def test_gap_below_profit_stop_is_recorded_as_loss(self):
+        from unittest.mock import MagicMock
+
+        for reason in ("ASYMMETRIC_TRAIL_PROFIT", "DAILY_PROFIT_PROTECTION"):
+            with self.subTest(reason=reason), patch.object(index, "atomic_write_json"):
+                ledger = dict(initial_capital=30000, virtual_balance_gross=30000,
+                              virtual_balance_net=30000, trades=[])
+                brain = MagicMock()
+                index.record_closed_trade(
+                    ledger, brain, "2026-11-20", "2026-11-20 10:00:00", "2026-11-20 10:05:00",
+                    "NIFTY", 25500, "CE", 1, 65, 25500, 0, 100, 90, -1,
+                    reason, "rule", [0] * 10, "PAPER", initial_risk_points=10,
+                )
+                trade = ledger["trades"][0]
+                self.assertEqual(trade["exit_price"], 90)
+                self.assertEqual(trade["net_pnl"], -714.50)
+                self.assertLess(trade["learning_r_multiple"], 0)
 
     def test_missing_and_wrong_sign_greeks_fail(self):
         for node in ({}, self.node('PE')):

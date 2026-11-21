@@ -120,6 +120,8 @@ def analyze_mtf_liquidity_and_reversal_zones(candles_5m, direction, spot=0.0):
                 continue
             for zone in mapped:
                 if zone['role'] == opposing:
+                    if name == '15m':
+                        continue
                     edge = zone['lower'] if sign == 1 else zone['upper']
                     distance = sign * (edge - spot)
                     inside = zone['lower'] <= spot <= zone['upper']
@@ -393,7 +395,7 @@ def scanx_stock_membership(candles, quote, as_of_epoch, min_day_change_pct=2.0, 
     Require volume above the previous full session and the matching
     day-change and completed 15-minute EMA conditions.
     """
-    result={'allowed':False,'reason':'Scanner reference unavailable','profile':'FULL_SESSION_VOLUME_PREVIOUS_15M_EMA'}
+    result={'allowed':False,'reason':'Scanner reference unavailable','profile':'PACE_ADJUSTED_VOLUME_PREVIOUS_15M_EMA'}
     try:
         threshold=float(min_day_change_pct)
         if not isfinite(threshold) or threshold<=0 or ema_period!=10:
@@ -428,8 +430,11 @@ def scanx_stock_membership(candles, quote, as_of_epoch, min_day_change_pct=2.0, 
                       session_volume=volume,previous_session_volume=prior_volume,
                       previous_ema_15m=ema,ema_reference_epoch=completed[-1]['timestamp'],
                       previous_session_date=prior[0]['date'].isoformat(),quote_age_seconds=age)
-        if volume <= prior_volume:
-            result['reason']='Session volume not above previous full-session volume'
+        elapsed_min=max(5.0,(as_of_epoch-datetime.combine(today,SESSION_OPEN,IST).timestamp())/60.0)
+        required_volume=prior_volume*min(1.0,max(0.20,(elapsed_min/375.0)*1.65))
+        result['required_pace_volume']=round(required_volume,2)
+        if volume <= required_volume:
+            result['reason']='Session volume not above pace-adjusted previous session volume'
         elif direction is None:result['reason']='Day change and previous 15-minute EMA do not match a scanner side'
         else:result.update(allowed=True,opt_type=direction,reason='Scanner filters passed')
         return result
