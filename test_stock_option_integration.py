@@ -1305,10 +1305,12 @@ class BreakoutContinuationTests(unittest.TestCase):
                 self.assertIsNotNone(signal)
                 self.assertGreaterEqual(signal['breakout_confirmation']['close_strength'],0.70)
 
-    def test_breakout_range_above_one_and_half_atr_is_rejected(self):
+    def test_wider_breakout_requires_strong_relative_volume(self):
         self.data['high'][-1]=103.25
         reasons=[]
         with patch('stock_option_signals._atr',return_value=[1]),patch('stock_option_signals._ema',return_value=[99.9,100.2]):
+            self.assertIsNotNone(evaluate_stock_setup(self.data,self.now,min_day_change_pct=2,require_breakout=True))
+            self.data['volume'][-1]=145
             self.assertIsNone(evaluate_stock_setup(self.data,self.now,min_day_change_pct=2,require_breakout=True,reasons=reasons))
         self.assertIn('overextended',reasons[0])
 
@@ -1700,7 +1702,7 @@ class ScannerVolumeBoundaryTests(unittest.TestCase):
 
 class RequestedExhaustionAndNetTierTests(unittest.TestCase):
     def test_exact_net_tier_boundaries(self):
-        for peak,expected in [(749.99,None),(750,100),(1199,100),(1200,720),(1799,1079.4),(1800,1350),(3000,2250)]:
+        for peak,expected in [(750,None),(1099.99,None),(1100,250),(1499.99,250),(1500,825),(2199,1209.45),(2200,1650),(3000,2250)]:
             with self.subTest(peak=peak):
                 result=bot.stock_profit_protection_net(peak)
                 if expected is None:self.assertIsNone(result)

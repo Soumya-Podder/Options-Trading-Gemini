@@ -248,6 +248,64 @@ class DailyTradeGateTests(unittest.TestCase):
             with self.assertRaises(FileNotFoundError):
                 gate.mark_closed("2026-10-22", {})
 
+    def test_equity_ema9_runner_holds_r1_and_exits_on_ema9_breach(self):
+        from datetime import datetime, timedelta, timezone
+        from types import SimpleNamespace
+        from dhan_dynamic_fno_stock_bot import paper_exit
+
+        IST = timezone(timedelta(hours=5, minutes=30))
+        now = datetime(2026, 11, 25, 11, 15, tzinfo=IST)
+        cfg = SimpleNamespace(
+            slippage_pct=0.0, rupee_target=1500.0, runner_target=10000.0,
+            rupee_max_risk=1500.0, staged_profit=False, max_hold_bars_5m=12,
+            runner_max_hold_minutes=90, no_progress_bars=3, max_spread_pct=3.5,
+        )
+        quote = {
+            "received_epoch": now.timestamp(),
+            "depth": {"buy": [{"price": 20.5, "quantity": 5000}], "sell": [{"price": 20.6, "quantity": 5000}]},
+        }
+        base_pos = {
+            "symbol": "DABUR", "opt_type": "CE", "qty": 1250, "lots": 1, "lot_size": 1250,
+            "entry_price": 13.20, "initial_sl": 12.00, "current_sl": 12.00,
+            "entry_epoch": (now - timedelta(minutes=30)).timestamp(),
+            "peak_bid": 20.5, "peak_net_pnl": 9000.0, "trail_jump": 0.5,
+            "opt_1r": 1.20, "rupee_target_price": 14.50, "net_profit_target": 1500.0,
+            "chosen_rr_target": 2.0, "conf_close": 412.0, "current_spot_ltp": 423.0,
+            "order_block_structure": {"small_profit_target": 415.0},
+            "equity_ema9": 421.0, "equity_ema_epoch": now.timestamp() - 30, "equity_ema_breached": False,
+        }
+        # While equity holds above EMA9, runner must NOT exit at R1 / RUPEE_TARGET
+        self.assertIsNone(paper_exit(dict(base_pos), quote, now, cfg))
+
+        # Once equity closes below EMA9 with >= 1.5R peak, exits via EQUITY_EMA9_TRAIL_EXIT
+        breached_pos = {**base_pos, "equity_ema_breached": True}
+        res = paper_exit(breached_pos, quote, now, cfg)
+        self.assertIsNotNone(res)
+        self.assertEqual(res[1], "EQUITY_EMA9_TRAIL_EXIT")
+
+        # Holding above EMA9 (or supportive OI) extends past 60m up to 150m even near flat net
+        flat_quote = {
+            "received_epoch": now.timestamp(),
+            "depth": {"buy": [{"price": 13.10, "quantity": 5000}], "sell": [{"price": 13.20, "quantity": 5000}]},
+        }
+        held_86m = {
+            **base_pos,
+            "entry_epoch": (now - timedelta(minutes=86)).timestamp(),
+            "peak_bid": 14.8, "peak_net_pnl": 1000.0,
+            "equity_ema_breached": False, "oi_supportive": True,
+        }
+        self.assertIsNone(paper_exit(held_86m, flat_quote, now, cfg))
+
+        # Opposing OI shift in profit exits cleanly via OI_SHIFT_PROFIT_EXIT
+        opp_oi_pos = {
+            **base_pos,
+            "oi_opposing_shift": True,
+            "oi_assessed_epoch": now.timestamp() - 10,
+        }
+        res_oi = paper_exit(opp_oi_pos, quote, now, cfg)
+        self.assertIsNotNone(res_oi)
+        self.assertEqual(res_oi[1], "OI_SHIFT_PROFIT_EXIT")
+
 
 if __name__ == "__main__":
     unittest.main()

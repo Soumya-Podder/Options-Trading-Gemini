@@ -110,7 +110,7 @@ def analyze_mtf_liquidity_and_reversal_zones(candles_5m, direction, spot=0.0):
             zones[name] = found[-40:]
         sign = 1 if direction == 'CE' else -1
         opposing = 'SUPPLY' if sign == 1 else 'DEMAND'
-        candidates, sweeps = [], []
+        candidates, opposing_15m, sweeps = [], [], []
         width = latest['high'] - latest['low']
         reference = bars[-12:-1]
         mean_volume = sum(b['volume'] for b in reference) / len(reference)
@@ -120,13 +120,17 @@ def analyze_mtf_liquidity_and_reversal_zones(candles_5m, direction, spot=0.0):
                 continue
             for zone in mapped:
                 if zone['role'] == opposing:
-                    if name == '15m':
-                        continue
                     edge = zone['lower'] if sign == 1 else zone['upper']
                     distance = sign * (edge - spot)
                     inside = zone['lower'] <= spot <= zone['upper']
+                    item = {**zone, 'timeframe': name, 'distance_pct': max(0, distance) / spot * 100}
+                    if name == '15m':
+                        if zone['kind'] in ('UNMITIGATED_ORDER_BLOCK', 'EQUAL_HIGHS', 'EQUAL_LOWS') or zone.get('touches', 1) >= 2:
+                            if distance >= 0 or inside:
+                                opposing_15m.append(item)
+                        continue
                     if distance >= 0 or inside:
-                        candidates.append({**zone, 'timeframe': name, 'distance_pct': max(0, distance) / spot * 100})
+                        candidates.append(item)
                 elif name in ('15m', '1h') and width > 0:
                     level = zone['lower'] if sign == 1 else zone['upper']
                     sweep = latest['low'] < level < latest['close'] if sign == 1 else latest['high'] > level > latest['close']
@@ -137,13 +141,18 @@ def analyze_mtf_liquidity_and_reversal_zones(candles_5m, direction, spot=0.0):
                         sweeps.append({**zone, 'timeframe': name, 'trigger_level': level, 'rvol': rvol})
         nearest = min(candidates, key=lambda z: z['distance_pct']) if candidates else None
         blocking = nearest if nearest and nearest['distance_pct'] < .35 else None
+        nearest_15m = min(opposing_15m, key=lambda z: z['distance_pct']) if opposing_15m else None
+        blocking_15m = nearest_15m if nearest_15m and nearest_15m['distance_pct'] < .35 else None
         available = availability.get('15m', False)
         return {'available': available, 'timeframe_availability': availability,
                 'liquidity_clear': available and blocking is None,
                 'reversal_risk': 'HIGH' if blocking else 'LOW' if available else 'UNKNOWN',
                 'liquidity_sweep_bounce': available and bool(sweeps) and blocking is None,
                 'sweep_evidence': sweeps, 'nearest_opposing_zone_pct': nearest['distance_pct'] if nearest else None,
-                'blocking_zone': blocking, 'zones': zones,
+                'blocking_zone': blocking,
+                'nearest_15m_opposing_zone_pct': nearest_15m['distance_pct'] if nearest_15m else None,
+                'blocking_15m_zone': blocking_15m,
+                'zones': zones,
                 'reasons': ['OPPOSING_HIGHER_TIMEFRAME_ZONE_WITHIN_0_35_PERCENT'] if blocking else [] if available else ['INSUFFICIENT_COMPLETED_15M_HISTORY']}
     except (KeyError, TypeError, ValueError, OverflowError):
         return failure
@@ -263,7 +272,7 @@ def evaluate_smc_institutional_breakout(candles, direction, pdh=0.0, pdl=0.0):
         reasons = []
         for bad, reason in ((fakeout, 'LIQUIDITY_SWEEP_OR_WICK_REJECTION'), (not bos, 'NO_BREAK_OF_STRUCTURE'),
                             (not directional or body < .60, 'NO_DIRECTIONAL_DISPLACEMENT'),
-                            (rvol < 1.5, 'RVOL_BELOW_1_5'), (not fvg, 'NO_THREE_BAR_IMBALANCE')):
+                            (rvol < 1.25, 'RVOL_BELOW_1_25')):
             if bad:
                 reasons.append(reason)
         return {'smc_passed': not reasons, 'smc_score': max(0, 100 - 20 * len(reasons)),
@@ -574,26 +583,45 @@ def detect_orb_ema_trend_continuation(bars, orb_high, orb_low):
     trigger = level if fresh_break else edge
     stacked = sign * (ema9 - ema21) > 0 and sign * (ema21 - ema50) >= -.002 * ema50
     vwap_aligned = (sign * (close - vwap) > 0 and sign * (ema9 - vwap) >= -.002 * vwap)
+    recent_prior = today[-5:-1] if len(today) >= 5 else today[:-1]
+    has_pullback_candle = any(
+        (b["close"] < b["open"] if sign == 1 else b["close"] > b["open"])
+        for b in recent_prior
+    )
+    prev_is_pullback = (previous["close"] < previous["open"]) if sign == 1 else (previous["close"] > previous["open"])
+    # For an immediate Red->Green (CE) or Green->Red (PE) reversal, reclaiming the pullback candle's open is a valid trigger
+    trigger = float(previous["open"]) if prev_is_pullback else (level if fresh_break else edge)
+    close_time = datetime.fromtimestamp(latest["timestamp"] + BAR_SECONDS, IST).time()
+    is_early = (close_time.hour, close_time.minute) < (10, 0)
     checks = [
         (side, "Inside opening range"),
         (previous["timestamp"] + BAR_SECONDS == latest["timestamp"], "Gap before confirmation"),
-        (min(ema_stretch, vwap_stretch) <= 2.2, "Overextended from EMA21 and VWAP"),
+        (has_pullback_candle if is_early else (fresh_break or has_pullback_candle), "ORB_EMA9_WAIT_FOR_PULLBACK_CANDLE"),
+        (min(ema_stretch, vwap_stretch) <= 2.6, "Overextended from EMA21 and VWAP"),
         (sign * (close - ema9) > 0 and (stacked or vwap_aligned), "EMA/VWAP alignment"),
         (sign * (close - trigger) > 0, "No close through trigger"),
-        (body >= .38 and rvol >= .75, "Body or median RVOL"),
-        (sign * (probe - ema9) <= .006 * ema9 or sign * (probe - level) <= .006 * level,
+        (body >= .45 and rvol >= 1.00, "Body or median RVOL"),
+        (sign * (probe - ema9) <= .010 * ema9 or sign * (probe - level) <= .010 * level,
          "Away from EMA9 and ORB"),
     ]
-    close_time = datetime.fromtimestamp(latest["timestamp"] + BAR_SECONDS, IST).time()
-    if side == "CE" and (close_time.hour, close_time.minute) >= (10, 30):
+    checks.append(((close_time.hour, close_time.minute) >= (9, 35),
+                   "ORB_EMA9_WAIT_UNTIL_09_35_IST"))
+    if side == "CE":
         day_low = min(bar["low"] for bar in today)
         prior_high = max(bar["high"] for bar in today[:-1]) if len(today) > 1 else latest["high"]
         run_pct = (close / day_low - 1) * 100
-        checks.extend([
-            (run_pct <= 4, f"LATE_SESSION_EXTENDED_RUN({run_pct:.2f}%>4.0%)"),
-            (not 0 < (prior_high / close - 1) * 100 < .25,
-             f"PINNED_BELOW_SESSION_HIGH(close={close:.2f},high={prior_high:.2f})"),
-        ])
+        checks.append((run_pct <= 4, f"LATE_SESSION_EXTENDED_RUN({run_pct:.2f}%>4.0%)"))
+        if (close_time.hour, close_time.minute) >= (10, 30):
+            checks.append((not 0 < (prior_high / close - 1) * 100 < .25,
+                           f"PINNED_BELOW_SESSION_HIGH(close={close:.2f},high={prior_high:.2f})"))
+    elif side == "PE":
+        day_high = max(bar["high"] for bar in today)
+        prior_low = min(bar["low"] for bar in today[:-1]) if len(today) > 1 else latest["low"]
+        drop_pct = (1 - close / day_high) * 100
+        checks.append((drop_pct <= 4, f"LATE_SESSION_EXTENDED_DROP({drop_pct:.2f}%>4.0%)"))
+        if (close_time.hour, close_time.minute) >= (10, 30):
+            checks.append((not 0 < (close / prior_low - 1) * 100 < .25,
+                           f"PINNED_ABOVE_SESSION_LOW(close={close:.2f},low={prior_low:.2f})"))
     return {"reason": next((reason for passed, reason in checks if not passed), None),
             "side": side, "trigger_level": trigger, "rvol": rvol, "body": body,
             "vwap": vwap, "ema21_stretch_pct": ema_stretch, "vwap_stretch_pct": vwap_stretch}
@@ -699,7 +727,10 @@ def evaluate_stock_setup(
             "relative_volume": setup["rvol"], "quality_volume_ratio": setup["rvol"],
             "body_ratio": setup["body"], "vwap": setup["vwap"], "orb_high": orb_high, "orb_low": orb_low,
             "higher_timeframe_aligned": False, "mtf_liquidity": liquidity,
-            "smc_quality": {"smc_passed": True, "qualification": "ORB_EMA_VWAP"},
+            "smc_quality": {
+                "smc_passed": True,
+                "qualification": "ORB_EMA_VWAP",
+            },
             "breakout_confirmation": {
                 "entry_path": "ORB_EMA9_TREND_CONTINUATION", "closed_candle": True,
                 "trigger_level": setup["trigger_level"], "buffer": max(.05, .05 * atr_5m),
@@ -835,8 +866,10 @@ def evaluate_stock_setup(
             trigger=prepared['trigger_level']
         elif retest:
             trigger=retest['trigger_level']
-        elif sign*(latest['close']-trigger)>0.75*atr_5m:
-            return reject('Direct breakout is overextended; wait for controlled pullback and reconfirmation')
+        else:
+            direct_limit = 1.05 if (relative_volume >= 1.35 and body_ratio >= 0.60 and close_strength >= 0.75) else 0.75
+            if sign*(latest['close']-trigger) > direct_limit*atr_5m:
+                return reject('Direct breakout is overextended; wait for controlled pullback and reconfirmation')
         early_confirmation=datetime.fromtimestamp(latest['timestamp']+BAR_SECONDS,IST).time()<=time(9,45)
         minimum_body=0.55 if direct and not retest and not prepared else 0.60
         minimum_close=0.70 if direct and not retest and not prepared else (0.80 if early_confirmation else 0.75)
@@ -845,6 +878,13 @@ def evaluate_stock_setup(
         # Give a volume-backed break limited room while keeping the level and
         # EMA distance bounds and the live follow-through check.
         range_limit = 1.8 if flow_direction else 1.5
+        recent_pause = today_bars[-3:-1]
+        pause_range = max(b['high'] for b in recent_pause) - min(b['low'] for b in recent_pause)
+        pause_edge = max(b['high'] for b in recent_pause) if bullish else min(b['low'] for b in recent_pause)
+        if (pause_range <= 1.5 * atr_5m
+                and sign * (latest['close'] - pause_edge) > buffer
+                and relative_volume >= 1.5 and body_ratio >= 0.65 and close_strength >= 0.75):
+            range_limit = 2.0
         if abs(latest['close']-ema_value)>3*atr_15m or candle_range>range_limit*atr_5m:
             return reject('Breakout candle is overextended')
         breakout_confirmation={'trigger_level':trigger,'previous_day_high':prior_high,'previous_day_low':prior_low,

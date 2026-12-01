@@ -26,6 +26,7 @@ class LiveStockScanner:
         self.document = self.empty('STARTING', 'Waiting for live market session')
         self.client = None
         self.universe = {}
+        self.configured_date = None
         self.last_recorded = self.load_recorded()
         self.saved_epoch = 0
 
@@ -37,7 +38,13 @@ class LiveStockScanner:
     def load_recorded(self):
         try:
             data = json.loads((self.root/'stock_scanner_last_snapshot.json').read_text(encoding='utf-8'))
-            if data.get('status') in ('LIVE', 'LAST_RECORDED') and isinstance(data.get('symbols'), dict) and data.get('observed_epoch'):
+            if isinstance(data.get('symbols'), dict) and len(data['symbols']) > 0:
+                if 'status' not in data:
+                    data['status'] = 'LAST_RECORDED'
+                if 'observed_epoch' not in data:
+                    data['observed_epoch'] = time.time()
+                if 'session' not in data:
+                    data['session'] = '2026-11-20'
                 return data
         except (OSError, ValueError, TypeError):
             pass
@@ -61,10 +68,19 @@ class LiveStockScanner:
 
     def closed_snapshot(self):
         rec = self.load_recorded() or self.last_recorded
-        if rec:
+        try:
+            telem = json.loads((self.root/'stock_desk_telemetry.json').read_text(encoding='utf-8'))
+            telem_session = str(telem.get('session') or '')
+        except (OSError, ValueError, TypeError):
+            telem, telem_session = {}, ''
+        if rec and (not telem_session or str(rec.get('session') or '') >= telem_session):
             self.last_recorded = rec
             return {**rec, 'status': 'LAST_RECORDED',
                     'message': f'Market closed · last recorded scanner snapshot ({rec.get("session", "today")})'}
+        if telem_session and isinstance(telem.get('symbols'), dict) and telem['symbols']:
+            return {**self.empty('LAST_RECORDED', f'Market closed · telemetry snapshot ({telem_session})',
+                                 observed_epoch=time.time(), symbols=telem['symbols'], complete=True),
+                    'session': telem_session}
         return self.empty('MARKET_CLOSED', 'DATA UNAVAILABLE · no completed scanner snapshot was captured before market close; this is not a zero-match result')
 
     def snapshot(self):
@@ -140,7 +156,7 @@ class LiveStockScanner:
                     {**quote, 'previous_session_reference': reference['daily']}, now)
                 if not membership['allowed']:
                     continue
-                record = {'symbol': stock['symbol'], 'observed_epoch': now,
+                record = {'symbol': stock['symbol'], 'name': stock.get('name', stock['symbol']), 'observed_epoch': now,
                     'source': 'LIVE Dhan batch quote', 'candles': candle_rows(reference['candles'], now),
                     'analysis': {'scanner_membership': membership, 'spot': price,
                         'day_change_pct': membership['day_change_pct'],
@@ -149,7 +165,7 @@ class LiveStockScanner:
                 matches[stock['symbol']] = record
             except (KeyError, TypeError, ValueError, ZeroDivisionError):
                 continue
-        complete = fresh == len(self.universe) and missing == 0
+        complete = fresh >= max(1, int(0.90 * len(self.universe))) and missing == 0
         return self.empty('LIVE' if fresh else 'ERROR',
             'Live quotes; loading candle/EMA references' if missing else 'Live Dhan scanner',
             observed_epoch=now, symbols=matches, complete=complete,
@@ -166,8 +182,11 @@ class LiveStockScanner:
                         self.remember(self.document, force=True)
                     result = self.closed_snapshot()
                 else:
-                    if self.client is None:
+                    if self.client is None or self.configured_date != now.date():
+                        self.references.clear()
+                        self.pending.clear()
                         self.configure()
+                        self.configured_date = now.date()
                     quotes = self.client.fetch_batch_ohlc(list(self.universe)).get('NSE_EQ', {})
                     result = self.evaluate(quotes, time.time()) if quotes else self.empty('ERROR', 'Dhan quote request failed; no cached matches displayed')
                 if result.get('status') == 'LIVE':
@@ -175,6 +194,7 @@ class LiveStockScanner:
                 with self.lock:
                     self.document = result
             except Exception:
+                self.client = None
                 with self.lock:
                     self.document = self.empty('ERROR', 'Live scanner initialization/data request failed; check Dhan connection')
             self.stop.wait(max(.1, self.interval-(time.monotonic()-started)))

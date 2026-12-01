@@ -413,7 +413,7 @@ def signal_quality(candidate: Dict[str, Any]) -> float:
 
 
 def stock_reentry_reason(symbol, trades, as_of, signal_timestamp=None):
-    """A loss need not blacklist a symbol all day; require a fresh setup after 15m."""
+    """A loss need not blacklist a symbol all day; allow continuous re-entry on a fresh candle."""
     ist = timezone(timedelta(hours=5, minutes=30))
     day = datetime.fromtimestamp(as_of, ist).date()
     closed = []
@@ -442,8 +442,6 @@ def stock_reentry_reason(symbol, trades, as_of, signal_timestamp=None):
     if not closed:
         return None
     last_exit = max(closed)
-    if as_of - last_exit < 900:
-        return "15-minute cooldown after the previous net loss"
     if signal_timestamp is not None and signal_timestamp <= last_exit:
         return "Re-entry needs a new confirmation candle after the loss"
     return None
@@ -521,21 +519,35 @@ def selection_analysis(candidate):
     fraction = candidate.get("spread_fraction_of_initial_risk")
     age = candidate.get("confirmation_age_seconds")
     flow_bonus = _finite_score((candidate.get("option_order_book") or {}).get("order_book_bonus", 0.0))
+    ob_struct = candidate.get("order_block_structure") or {}
+    inst_flow = candidate.get("institutional_flow") or ob_struct.get("institutional_flow") or {}
+    fut_flow = candidate.get("futures_flow") or {}
+    ob_bonus = 0.0
     try:
         if fraction is not None and math.isfinite(float(fraction)) and 0 <= float(fraction) <= 0.4:
             execution += 5 * (1 - float(fraction) / 0.4)
         if age is not None and math.isfinite(float(age)) and 0 <= float(age) <= 600:
             execution += 3 * (1 - float(age) / 600)
         execution += max(-2.5, min(2.5, flow_bonus))
+        bos_rvol = _finite_score((ob_struct.get("active_ob") or {}).get("bos_rvol", 0.0))
+        if bos_rvol >= 1.5:
+            ob_bonus += min(2.0, (bos_rvol - 1.0) * 0.6)
+        fscore = _finite_score(inst_flow.get("flow_score", 0.0))
+        if fscore > 0:
+            ob_bonus += max(-2.0, min(3.0, (fscore - 55.0) / 10.0))
+        if fut_flow.get("available"):
+            ob_bonus += 2.0 if fut_flow.get("aligned") else (-2.5 if fut_flow.get("veto") else 0.0)
+        ob_bonus = max(-3.0, min(6.0, ob_bonus))
     except (TypeError, ValueError, OverflowError):
-        pass
+        ob_bonus = 0.0
     return {
-        "score": round(quality + learned + execution, 4),
+        "score": round(quality + learned + execution + ob_bonus, 4),
         "breakout_quality": quality,
         "learning_adjustment": learned,
         "execution_bonus": round(execution, 4),
+        "institutional_bonus": round(ob_bonus, 4),
         "planned_net_rr": _finite_score(candidate.get("expected_net_rr", 0)),
-        "basis": "CONFIRMED_SETUP_VOLUME_CLOSE_EXECUTION_AND_CLOSED_NET_FEEDBACK",
+        "basis": "CONFIRMED_SETUP_VOLUME_CLOSE_EXECUTION_INSTITUTIONAL_FLOW_AND_CLOSED_NET_FEEDBACK",
     }
 
 
